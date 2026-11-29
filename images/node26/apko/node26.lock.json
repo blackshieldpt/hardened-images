@@ -80,60 +80,60 @@
       },
       {
         "name": "glibc-2.44-locale-posix",
-        "url": "https://packages.wolfi.dev/os/x86_64/glibc-2.44-locale-posix-2.44-r30.apk",
-        "version": "2.44-r30",
+        "url": "https://packages.wolfi.dev/os/x86_64/glibc-2.44-locale-posix-2.44-r31.apk",
+        "version": "2.44-r31",
         "architecture": "x86_64",
         "signature": {
           "range": "",
           "checksum": ""
         },
         "control": {
-          "range": "bytes=0-32102",
-          "checksum": "sha1-P/UIrC8F5PCqAS6rbriEwoaZqPE="
+          "range": "bytes=0-32149",
+          "checksum": "sha1-zrJFXE7fsQKnhWqhkzQI7pdFykM="
         },
         "data": {
-          "range": "bytes=32103-108861",
-          "checksum": "sha256-CoXoU49X+8XfQcNbkD+AFmefqUik4WWPzI4CTmyahU0="
+          "range": "bytes=32150-108902",
+          "checksum": "sha256-M8QM23mSQ39qqPsaUmzRW97URn9dgVsHfoCEmT6Gckc="
         },
-        "checksum": "Q1P/UIrC8F5PCqAS6rbriEwoaZqPE="
+        "checksum": "Q1zrJFXE7fsQKnhWqhkzQI7pdFykM="
       },
       {
         "name": "glibc-2.44",
-        "url": "https://packages.wolfi.dev/os/x86_64/glibc-2.44-2.44-r30.apk",
-        "version": "2.44-r30",
+        "url": "https://packages.wolfi.dev/os/x86_64/glibc-2.44-2.44-r31.apk",
+        "version": "2.44-r31",
         "architecture": "x86_64",
         "signature": {
           "range": "",
           "checksum": ""
         },
         "control": {
-          "range": "bytes=0-32372",
-          "checksum": "sha1-Xp1n3v5E6GzWRQ9M3eLbZZs+m+I="
+          "range": "bytes=0-32419",
+          "checksum": "sha1-v3p6xevr11qTiy6SMBAWIdJ25lA="
         },
         "data": {
-          "range": "bytes=32373-3179790",
-          "checksum": "sha256-qff3wyW2AnMPdHPplSb3X1TOKef0xHj6XwaCbdiOBVs="
+          "range": "bytes=32420-3179859",
+          "checksum": "sha256-K8l+lgGuPvNwPxF7PKNJD0Mk1TkzZguuzm1nnlPEBps="
         },
-        "checksum": "Q1Xp1n3v5E6GzWRQ9M3eLbZZs+m+I="
+        "checksum": "Q1v3p6xevr11qTiy6SMBAWIdJ25lA="
       },
       {
         "name": "ld-linux-2.44",
-        "url": "https://packages.wolfi.dev/os/x86_64/ld-linux-2.44-2.44-r30.apk",
-        "version": "2.44-r30",
+        "url": "https://packages.wolfi.dev/os/x86_64/ld-linux-2.44-2.44-r31.apk",
+        "version": "2.44-r31",
         "architecture": "x86_64",
         "signature": {
           "range": "",
           "checksum": ""
         },
         "control": {
-          "range": "bytes=0-32154",
-          "checksum": "sha1-xgnWgAFvVY3jwdXG15UAZQzafsA="
+          "range": "bytes=0-32199",
+          "checksum": "sha1-YrE7ScoTCm9oIxEpR6IovpP6Wcc="
         },
         "data": {
-          "range": "bytes=32155-172710",
-          "checksum": "sha256-wjtvET8kToiJauwm+/X4s19cmGG6+LeYEbnhzlcCSqA="
+          "range": "bytes=32200-172748",
+          "checksum": "sha256-4WuRzG0eO/IkrwfdeI/3LmL6nA58DLTepVYUSGo4IBQ="
         },
-        "checksum": "Q1xgnWgAFvVY3jwdXG15UAZQzafsA="
+        "checksum": "Q1YrE7ScoTCm9oIxEpR6IovpP6Wcc="
       },
       {
         "name": "libgcc",

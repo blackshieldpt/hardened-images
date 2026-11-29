@@ -61,22 +61,22 @@
       },
       {
         "name": "ld-linux-2.44",
-        "url": "https://packages.wolfi.dev/os/x86_64/ld-linux-2.44-2.44-r30.apk",
-        "version": "2.44-r30",
+        "url": "https://packages.wolfi.dev/os/x86_64/ld-linux-2.44-2.44-r31.apk",
+        "version": "2.44-r31",
         "architecture": "x86_64",
         "signature": {
           "range": "",
           "checksum": ""
         },
         "control": {
-          "range": "bytes=0-32154",
-          "checksum": "sha1-xgnWgAFvVY3jwdXG15UAZQzafsA="
+          "range": "bytes=0-32199",
+          "checksum": "sha1-YrE7ScoTCm9oIxEpR6IovpP6Wcc="
         },
         "data": {
-          "range": "bytes=32155-172710",
-          "checksum": "sha256-wjtvET8kToiJauwm+/X4s19cmGG6+LeYEbnhzlcCSqA="
+          "range": "bytes=32200-172748",
+          "checksum": "sha256-4WuRzG0eO/IkrwfdeI/3LmL6nA58DLTepVYUSGo4IBQ="
         },
-        "checksum": "Q1xgnWgAFvVY3jwdXG15UAZQzafsA="
+        "checksum": "Q1YrE7ScoTCm9oIxEpR6IovpP6Wcc="
       },
       {
         "name": "libgcc",
@@ -99,41 +99,41 @@
       },
       {
         "name": "glibc-2.44-locale-posix",
-        "url": "https://packages.wolfi.dev/os/x86_64/glibc-2.44-locale-posix-2.44-r30.apk",
-        "version": "2.44-r30",
+        "url": "https://packages.wolfi.dev/os/x86_64/glibc-2.44-locale-posix-2.44-r31.apk",
+        "version": "2.44-r31",
         "architecture": "x86_64",
         "signature": {
           "range": "",
           "checksum": ""
         },
         "control": {
-          "range": "bytes=0-32102",
-          "checksum": "sha1-P/UIrC8F5PCqAS6rbriEwoaZqPE="
+          "range": "bytes=0-32149",
+          "checksum": "sha1-zrJFXE7fsQKnhWqhkzQI7pdFykM="
         },
         "data": {
-          "range": "bytes=32103-108861",
-          "checksum": "sha256-CoXoU49X+8XfQcNbkD+AFmefqUik4WWPzI4CTmyahU0="
+          "range": "bytes=32150-108902",
+          "checksum": "sha256-M8QM23mSQ39qqPsaUmzRW97URn9dgVsHfoCEmT6Gckc="
         },
-        "checksum": "Q1P/UIrC8F5PCqAS6rbriEwoaZqPE="
+        "checksum": "Q1zrJFXE7fsQKnhWqhkzQI7pdFykM="
       },
       {
         "name": "glibc-2.44",
-        "url": "https://packages.wolfi.dev/os/x86_64/glibc-2.44-2.44-r30.apk",
-        "version": "2.44-r30",
+        "url": "https://packages.wolfi.dev/os/x86_64/glibc-2.44-2.44-r31.apk",
+        "version": "2.44-r31",
         "architecture": "x86_64",
         "signature": {
           "range": "",
           "checksum": ""
         },
         "control": {
-          "range": "bytes=0-32372",
-          "checksum": "sha1-Xp1n3v5E6GzWRQ9M3eLbZZs+m+I="
+          "range": "bytes=0-32419",
+          "checksum": "sha1-v3p6xevr11qTiy6SMBAWIdJ25lA="
         },
         "data": {
-          "range": "bytes=32373-3179790",
-          "checksum": "sha256-qff3wyW2AnMPdHPplSb3X1TOKef0xHj6XwaCbdiOBVs="
+          "range": "bytes=32420-3179859",
+          "checksum": "sha256-K8l+lgGuPvNwPxF7PKNJD0Mk1TkzZguuzm1nnlPEBps="
         },
-        "checksum": "Q1Xp1n3v5E6GzWRQ9M3eLbZZs+m+I="
+        "checksum": "Q1v3p6xevr11qTiy6SMBAWIdJ25lA="
       },
       {
         "name": "openssl-provider-legacy-allowed",
@@ -251,60 +251,60 @@
       },
       {
         "name": "posix-libc-utils-bin-2.44",
-        "url": "https://packages.wolfi.dev/os/x86_64/posix-libc-utils-bin-2.44-2.44-r30.apk",
-        "version": "2.44-r30",
+        "url": "https://packages.wolfi.dev/os/x86_64/posix-libc-utils-bin-2.44-2.44-r31.apk",
+        "version": "2.44-r31",
         "architecture": "x86_64",
         "signature": {
           "range": "",
           "checksum": ""
         },
         "control": {
-          "range": "bytes=0-32207",
-          "checksum": "sha1-TJaBnIJHOSAsyeBtZ+1F/4XpNnw="
+          "range": "bytes=0-32252",
+          "checksum": "sha1-S3Y7jXXrH3gqpIzZUgnPYnIBOBs="
         },
         "data": {
-          "range": "bytes=32208-98406",
-          "checksum": "sha256-PmJHVWIjfqtfpxsSz3L+hfHpMEOxJJZDXrAx0fDmWx8="
+          "range": "bytes=32253-98445",
+          "checksum": "sha256-zPViBNi2uMFyw84gcM7dd3cgpiPgC0fJVwDyKBGiyPQ="
         },
-        "checksum": "Q1TJaBnIJHOSAsyeBtZ+1F/4XpNnw="
+        "checksum": "Q1S3Y7jXXrH3gqpIzZUgnPYnIBOBs="
       },
       {
         "name": "ncurses-terminfo-base",
-        "url": "https://packages.wolfi.dev/os/x86_64/ncurses-terminfo-base-6.6.20261121-r0.apk",
-        "version": "6.6.20261121-r0",
+        "url": "https://packages.wolfi.dev/os/x86_64/ncurses-terminfo-base-6.6.20261128-r0.apk",
+        "version": "6.6.20261128-r0",
         "architecture": "x86_64",
         "signature": {
           "range": "",
           "checksum": ""
         },
         "control": {
-          "range": "bytes=0-17993",
-          "checksum": "sha1-n4CUKOyTTVgzQO4CuMczUaEuqr0="
+          "range": "bytes=0-18067",
+          "checksum": "sha1-55TIsyxp1jfL1HrfU8l1Cz1w1tk="
         },
         "data": {
-          "range": "bytes=17994-123607",
-          "checksum": "sha256-qx0NuWvCyKWClK5WJrC4sOciCiUoI+Ofr+aVTkzkoH8="
+          "range": "bytes=18068-123772",
+          "checksum": "sha256-FekWPIkidr/buoEhdr4Gm2hyhqB6MqgQC+yIRHTzi8M="
         },
-        "checksum": "Q1n4CUKOyTTVgzQO4CuMczUaEuqr0="
+        "checksum": "Q155TIsyxp1jfL1HrfU8l1Cz1w1tk="
       },
       {
         "name": "ncurses",
-        "url": "https://packages.wolfi.dev/os/x86_64/ncurses-6.6.20261121-r0.apk",
-        "version": "6.6.20261121-r0",
+        "url": "https://packages.wolfi.dev/os/x86_64/ncurses-6.6.20261128-r0.apk",
+        "version": "6.6.20261128-r0",
         "architecture": "x86_64",
         "signature": {
           "range": "",
           "checksum": ""
         },
         "control": {
-          "range": "bytes=0-18147",
-          "checksum": "sha1-963Cb/b3X4PH3bc60znNvXMtyCU="
+          "range": "bytes=0-18228",
+          "checksum": "sha1-TJ/Hp/1Uy/5xqd0mRGGV6Vw3Gvs="
         },
         "data": {
-          "range": "bytes=18148-634228",
-          "checksum": "sha256-v5A/upO6iBbgCJ84LT0ilxwTTG0icMwYzSBDS79iN1M="
+          "range": "bytes=18229-634250",
+          "checksum": "sha256-PEgrl2b31UahsWEaF5v7yL9FbFR4VFoP9c4eFnPSKcU="
         },
-        "checksum": "Q1963Cb/b3X4PH3bc60znNvXMtyCU="
+        "checksum": "Q1TJ/Hp/1Uy/5xqd0mRGGV6Vw3Gvs="
       },
       {
         "name": "bash",
@@ -327,22 +327,22 @@
       },
       {
         "name": "posix-libc-utils-2.44",
-        "url": "https://packages.wolfi.dev/os/x86_64/posix-libc-utils-2.44-2.44-r30.apk",
-        "version": "2.44-r30",
+        "url": "https://packages.wolfi.dev/os/x86_64/posix-libc-utils-2.44-2.44-r31.apk",
+        "version": "2.44-r31",
         "architecture": "x86_64",
         "signature": {
           "range": "",
           "checksum": ""
         },
         "control": {
-          "range": "bytes=0-32160",
-          "checksum": "sha1-JdnT1fa+sA8ENOOuSoO1WufZO7k="
+          "range": "bytes=0-32205",
+          "checksum": "sha1-EAEnkHIs6dOWDJTWO1oRBPciSkQ="
         },
         "data": {
-          "range": "bytes=32161-36305",
-          "checksum": "sha256-cMAHR6jdF/TcXRmjjGpFTl5uCJpBOu+7cuhFWP5HTHA="
+          "range": "bytes=32206-36347",
+          "checksum": "sha256-8Vcm4kKa/Wapx2e87zhwGcBW1tBms9qtB9eixAQo0S4="
         },
-        "checksum": "Q1JdnT1fa+sA8ENOOuSoO1WufZO7k="
+        "checksum": "Q1EAEnkHIs6dOWDJTWO1oRBPciSkQ="
       },
       {
         "name": "valkey-9.1",
