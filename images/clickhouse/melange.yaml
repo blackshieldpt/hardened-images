@@ -4,16 +4,16 @@
 # the hardened overlay (config.d/hardened.xml) is read from images/clickhouse via --source-dir.
 package:
   name: clickhouse-hardened
-  version: 26.7.37.6
+  version: 26.8.51.4
   epoch: 0
   description: "ClickHouse server (upstream static binary repackaged)"
   copyright:
     - license: Apache-2.0
 
 vars:
-  sha256: 88822b433f9ceb472e8aebdb5e3da384d828b2fc9599463a365b96bba688971e
-  config_sha256: 827a348f639ee754e5a5d0e28b51760521e323585287708dfd2ff9fcc8c0e83f
-  users_sha256: 2340372983292aafb1c94cf869958cc707a1c42451f7b93c2507799a57e54ae1
+  sha256: 7bc91159e9a1d69e6ec5d9b7763af4ec4785677050f685fbe39c7cb81ace60ca
+  config_sha256: 1a3a9ca5890da4caafab641f997aa44321feb594e65edd38a2b156f0b131f609
+  users_sha256: 598db9a19791a8ce4206db3ed1537c68552fc455b587cefdf588d61d675d20c7
 
 environment:
   contents:
@@ -41,7 +41,7 @@ pipeline:
       ln -s clickhouse "${{targets.destdir}}/usr/bin/clickhouse-client"
       ln -s clickhouse "${{targets.destdir}}/usr/bin/clickhouse-local"
   - runs: |
-      tag="v${{package.version}}-stable"
+      tag="v${{package.version}}-lts"
       base="https://raw.githubusercontent.com/ClickHouse/ClickHouse/${tag}/programs/server"
       curl -fsSL --retry 5 --retry-all-errors "${base}/config.xml" -o config.xml
       echo "${{vars.config_sha256}}  config.xml" | sha256sum -c -
@@ -61,6 +61,6 @@ update:
   github:
     identifier: ClickHouse/ClickHouse
     use-tag: true
-    tag-filter: "v26.7."
+    tag-filter: "v26.8."
     strip-prefix: "v"
-    strip-suffix: "-stable"
+    strip-suffix: "-lts"

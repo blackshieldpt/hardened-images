@@ -32,7 +32,7 @@ package:
   name: nginx-acme-entrypoint
   version: "1.0.0"
   epoch: 0
-  description: "Hardened nginx entrypoint + conf.d-include config + ACME via lego 5.5.2"
+  description: "Hardened nginx entrypoint + conf.d-include config + ACME via lego 5.8.2"
   copyright:
     - license: BSD-2-Clause
 
@@ -48,9 +48,9 @@ environment:
       - go
       - git
 
-# lego 5.5.2. Held by hand: see the note above on why there is no update: block.
+# lego 5.8.2. Held by hand: see the note above on why there is no update: block.
 vars:
-  lego-version: 5.5.2
+  lego-version: 5.8.2
 
 pipeline:
   - name: Install the entrypoint, config and templates
@@ -72,7 +72,7 @@ pipeline:
     with:
       repository: https://github.com/go-acme/lego
       tag: v${{vars.lego-version}}
-      expected-commit: 452dc82113609488fb680acf8fc72712b1794f8d
+      expected-commit: 5e8034c93514ec772deae1fbf9aa1fa17df9cb70
       destination: lego-src
 
   # Same treatment versitygw gets: patch what the scan would flag, at the version
@@ -81,9 +81,9 @@ pipeline:
   # GHSA-2v4p-qf9q-27wj and GHSA-vp52-pcj8-j9qc (all High, gRPC-Go xDS/HTTP/2), the
   # last fixed only in v1.83.2. The repo's gate gates on CRITICAL, so these would
   # ship a known High into an internet-facing image without failing anything.
-  # lego 5.5.2 itself pins v1.83.2, so today the grpc floor below is a no-op guard.
-  # lego 5.5.2 also pins x/net v0.59.0, which carries GO-2026-6612 (Critical,
-  # HTTP/2 flow control), fixed in 0.60.0.
+  # lego 5.8.2 itself pins v1.85.0, so today the grpc floor below is a no-op guard.
+  # lego 5.5.2 also pinned x/net v0.59.0, which carried GO-2026-6612 (Critical,
+  # HTTP/2 flow control), fixed in 0.60.0; 5.8.2 pins v0.63.0.
   #
   # This pin goes stale silently: v1.82.1 was clean when it was written and is not
   # any more. It is a floor, not a ceiling — raise it whenever the scan names the
@@ -91,7 +91,7 @@ pipeline:
   - name: Bump vulnerable Go dependencies
     runs: |
       cd lego-src
-      go get google.golang.org/grpc@v1.84.0 golang.org/x/net@v0.61.0
+      go get google.golang.org/grpc@v1.85.0 golang.org/x/net@v0.63.0
       go mod tidy
 
   - name: Compile lego (static, no cgo)

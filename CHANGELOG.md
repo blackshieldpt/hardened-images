@@ -21,6 +21,32 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html) once tagged.
 - `nginx`, `nginx-acme`: rebuilt on Wolfi `nginx-mainline` 1.31.9-r0, which fixes
   CVE-2026-123633 and CVE-2026-123007 (HTTP/2), CVE-2026-121810 (HTTP/3) and
   CVE-2026-125283 (try_files + alias).
+- `openbao` 2.6.5 -> 2.6.6 and `openbao27` 2.7.2 -> 2.7.3: GHSA-fgmw-h9wp-wc7g
+  (entity and group aliases of newly created auth mounts are now case-sensitive
+  by default) and GHSA-h8fh-pmch-cjww (request forwarding from standbys). The
+  x/crypto and x/net pins sat below what upstream now ships, so `go get`
+  downgraded them, dragged `openbao-template` back to v1.0.0 and broke the build;
+  they are raised to upstream's. In `openbao`, otel/sdk moves to v1.47.0 for the
+  same reason: 2.6.5 already shipped it and the old pin downgraded it.
+  go-jose/v4 is pinned to v4.1.6 in both (GHSA-mgcc-cww5-fp2q, High); go-jose/v3
+  carries the same finding with no fixed version.
+- `mailpit` 1.33.0 -> 1.34.0: GHSA-v887-64wg-qqc9 (SMTP crash on a crafted message).
+- `clickhouse` 26.7.37.6 -> 26.8.51.4, moving to the 26.8 LTS line because 26.7 is
+  no longer supported upstream. Review the 26.8 backward-incompatible changes
+  before upgrading; among them, `include_from` no longer defaults to
+  `/etc/metrika.xml`, `max_insert_threads` defaults to `auto`, and the `library`
+  dictionary source is gone.
+
+### Changed
+- `valkey` 9.1 -> 9.2 (Wolfi `valkey-9.2`).
+- `manticore` 29.9.0 -> 32.1.3. **Replication is incompatible with older versions:
+  upgrade every cluster node together.** searchd now refuses to start on an empty
+  `manticore.json`.
+- `etcd` 3.6.16 -> 3.6.17; the x/net pin moves to v0.62.0 to match upstream.
+- `versitygw` 1.10.0 -> 1.11.0. Upstream ships x/net v0.62.0, so the override is
+  dropped.
+- `nginx-acme`: lego 5.5.2 -> 5.8.2; the grpc and x/net floors move to v1.85.0 and
+  v0.63.0 to match.
 
 ## [0.12.1] - 2026-11-06
 

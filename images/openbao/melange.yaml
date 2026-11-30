@@ -12,7 +12,7 @@
 # to grype/trivy. openbao.hcl is read from images/openbao via --source-dir.
 package:
   name: openbao-hardened
-  version: 2.6.5
+  version: 2.6.6
   epoch: 0
   description: "OpenBao secrets manager (built from source) + hardened config"
   copyright:
@@ -35,7 +35,7 @@ pipeline:
     with:
       repository: https://github.com/openbao/openbao
       tag: v${{package.version}}
-      expected-commit: b814361ea23440b881b43882e9d1bd950342471c
+      expected-commit: f8b155203a250347dc0866a3b615d44dbfec111f
   - name: Bump vulnerable Go dependencies
     runs: |
       # grpc carried GHSA-hrxh-6v49-42gf, GHSA-vp52-pcj8-j9qc and GHSA-2v4p-qf9q-27wj
@@ -46,7 +46,10 @@ pipeline:
       # is raised to match — left at v0.29.0 it would have downgraded. Unlike etcd,
       # openbao is a single module, so a bump here does not desynchronise siblings.
       # x/net v0.58.0 carries GO-2026-6612 (Critical, HTTP/2 flow control), fixed in
-      # 0.60.0. x/net v0.61.0 requires x/crypto v0.58.0, so the two move together.
+      # 0.60.0. `go get` takes a pin below upstream's as a downgrade: 2.6.6 ships
+      # x/crypto v0.59.0 and x/net v0.62.0, and the old v0.58.0/v0.61.0 pins dragged
+      # openbao-template back to v1.0.0, whose go.mod does not resolve.
+      # go-jose/v4 v4.1.4 carries GHSA-mgcc-cww5-fp2q (High), fixed in 4.1.6.
       #
       # These pins go stale silently — a version that was clean when written stops
       # being clean without anything here changing. They are floor pins, not
@@ -54,11 +57,12 @@ pipeline:
       GOFLAGS=-mod=mod go get \
         google.golang.org/grpc@v1.84.0 \
         github.com/moby/go-archive@v0.3.0 \
-        go.opentelemetry.io/otel/sdk@v1.45.0 \
+        go.opentelemetry.io/otel/sdk@v1.47.0 \
         github.com/google/cel-go@v0.31.0 \
         github.com/Azure/go-ntlmssp@v0.1.1 \
-        golang.org/x/crypto@v0.58.0 \
-        golang.org/x/net@v0.61.0
+        github.com/go-jose/go-jose/v4@v4.1.6 \
+        golang.org/x/crypto@v0.59.0 \
+        golang.org/x/net@v0.62.0
       go mod tidy
   - name: Compile the bao binary
     runs: |
