@@ -137,22 +137,22 @@
       },
       {
         "name": "libmagic",
-        "url": "https://packages.wolfi.dev/os/x86_64/libmagic-5.48-r4.apk",
-        "version": "5.48-r4",
+        "url": "https://packages.wolfi.dev/os/x86_64/libmagic-5.48-r5.apk",
+        "version": "5.48-r5",
         "architecture": "x86_64",
         "signature": {
           "range": "",
           "checksum": ""
         },
         "control": {
-          "range": "bytes=0-15381",
-          "checksum": "sha1-+5plE311ZHTiqRuoKALaHPu21Qc="
+          "range": "bytes=0-21860",
+          "checksum": "sha1-wejRNoZ5CsyDv/MIfI9gtuIJ8fo="
         },
         "data": {
-          "range": "bytes=15382-651953",
-          "checksum": "sha256-TD63LP1oSbqj8nMXFl3CVG4pkGZ9T9AhGuimX9xYXc0="
+          "range": "bytes=21861-658089",
+          "checksum": "sha256-vyyG8AVT9aHJjNbeDmxpGwETl0rUaWj39M0fDD2xoJg="
         },
-        "checksum": "Q1+5plE311ZHTiqRuoKALaHPu21Qc="
+        "checksum": "Q1wejRNoZ5CsyDv/MIfI9gtuIJ8fo="
       },
       {
         "name": "libsodium",
@@ -308,22 +308,22 @@
       },
       {
         "name": "openssl-provider-legacy-allowed",
-        "url": "https://packages.wolfi.dev/os/x86_64/openssl-provider-legacy-allowed-4.1.0-r1.apk",
-        "version": "4.1.0-r1",
+        "url": "https://packages.wolfi.dev/os/x86_64/openssl-provider-legacy-allowed-4.1.1-r0.apk",
+        "version": "4.1.1-r0",
         "architecture": "x86_64",
         "signature": {
           "range": "",
           "checksum": ""
         },
         "control": {
-          "range": "bytes=0-14716",
-          "checksum": "sha1-MJbi7jyRBoS1VddlE1o/2DO4hEg="
+          "range": "bytes=0-17434",
+          "checksum": "sha1-WdZCWO7E7SQG4j/CsoqY3SjVpO8="
         },
         "data": {
-          "range": "bytes=14717-370662",
-          "checksum": "sha256-wQonPDXDwuR1R9h1G33Tk9VOYTcTYNRj+vPHUNjtMyc="
+          "range": "bytes=17435-373670",
+          "checksum": "sha256-x+HDP504TH03hvZ5J3PDg2xTQlkLAA/gdFUdqLgc9qo="
         },
-        "checksum": "Q1MJbi7jyRBoS1VddlE1o/2DO4hEg="
+        "checksum": "Q1WdZCWO7E7SQG4j/CsoqY3SjVpO8="
       },
       {
         "name": "libbrotlicommon1",
@@ -384,41 +384,22 @@
       },
       {
         "name": "openssl-4.0-libcrypto",
-        "url": "https://packages.wolfi.dev/os/x86_64/openssl-4.0-libcrypto-4.0.3-r8.apk",
-        "version": "4.0.3-r8",
+        "url": "https://packages.wolfi.dev/os/x86_64/openssl-4.0-libcrypto-4.0.4-r0.apk",
+        "version": "4.0.4-r0",
         "architecture": "x86_64",
         "signature": {
           "range": "",
           "checksum": ""
         },
         "control": {
-          "range": "bytes=0-19897",
-          "checksum": "sha1-W9piTcgyubhrducJCMM7+qErDxo="
+          "range": "bytes=0-38143",
+          "checksum": "sha1-AQ1Av871+Wckmh86XK5imayowws="
         },
         "data": {
-          "range": "bytes=19898-2403080",
-          "checksum": "sha256-9U8IPcKddu7bltbKxcAufsQiKBM7L3SElUDpj1+Ni5A="
+          "range": "bytes=38144-2422695",
+          "checksum": "sha256-w2nduSrEPPge3Z6+Zp4EbqFChF+yml3WWOhTiP/ZKIc="
         },
-        "checksum": "Q1W9piTcgyubhrducJCMM7+qErDxo="
-      },
-      {
-        "name": "openssl-4.0-libssl",
-        "url": "https://packages.wolfi.dev/os/x86_64/openssl-4.0-libssl-4.0.3-r8.apk",
-        "version": "4.0.3-r8",
-        "architecture": "x86_64",
-        "signature": {
-          "range": "",
-          "checksum": ""
-        },
-        "control": {
-          "range": "bytes=0-19875",
-          "checksum": "sha1-arwi4n4L3VZ3S8YJ6P4WwY/7JjY="
-        },
-        "data": {
-          "range": "bytes=19876-575949",
-          "checksum": "sha256-xJ/uRx05OTShtIIyZJ/U8b+86nn4IqNyucKOqzIjAEU="
-        },
-        "checksum": "Q1arwi4n4L3VZ3S8YJ6P4WwY/7JjY="
+        "checksum": "Q1AQ1Av871+Wckmh86XK5imayowws="
       },
       {
         "name": "xz",
@@ -438,6 +419,25 @@
           "checksum": "sha256-KF1hwRBfbJ7rl+2Va1KMdX7B3oWBP3ftdl4z3PLiHcU="
         },
         "checksum": "Q1EeSxd5wMDXLnsHXi897R5cTirAA="
+      },
+      {
+        "name": "openssl-4.0-libssl",
+        "url": "https://packages.wolfi.dev/os/x86_64/openssl-4.0-libssl-4.0.4-r0.apk",
+        "version": "4.0.4-r0",
+        "architecture": "x86_64",
+        "signature": {
+          "range": "",
+          "checksum": ""
+        },
+        "control": {
+          "range": "bytes=0-38119",
+          "checksum": "sha1-VSzyp6rtsXvK7leYY6TH1jLu9js="
+        },
+        "data": {
+          "range": "bytes=38120-595234",
+          "checksum": "sha256-Tp6BbgXjWNAiT8p7x2oCRAmRwd/dJjpupHXPzW8m8c0="
+        },
+        "checksum": "Q1VSzyp6rtsXvK7leYY6TH1jLu9js="
       },
       {
         "name": "libffi",
