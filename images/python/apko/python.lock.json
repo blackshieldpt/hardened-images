@@ -498,22 +498,22 @@
       },
       {
         "name": "libuuid",
-        "url": "https://packages.wolfi.dev/os/x86_64/libuuid-2.42.4-r3.apk",
-        "version": "2.42.4-r3",
+        "url": "https://packages.wolfi.dev/os/x86_64/libuuid-2.42.4-r4.apk",
+        "version": "2.42.4-r4",
         "architecture": "x86_64",
         "signature": {
           "range": "",
           "checksum": ""
         },
         "control": {
-          "range": "bytes=0-19534",
-          "checksum": "sha1-fVqkVtqAWCN1aDn+Av3O1SVcbi4="
+          "range": "bytes=0-22866",
+          "checksum": "sha1-SYSbH6iKJB8avEjsTmHNpwkVAIE="
         },
         "data": {
-          "range": "bytes=19535-40776",
-          "checksum": "sha256-fBwNUal0/xLNVsumoEFEcX2v859hLmcntHGxv9p9LqY="
+          "range": "bytes=22867-44107",
+          "checksum": "sha256-1wcABfSfiN1UQkT/U+vFFf5ZJJjKXcr/45nLnKD0iMg="
         },
-        "checksum": "Q1fVqkVtqAWCN1aDn+Av3O1SVcbi4="
+        "checksum": "Q1SYSbH6iKJB8avEjsTmHNpwkVAIE="
       },
       {
         "name": "py3-pip-wheel",
@@ -536,22 +536,22 @@
       },
       {
         "name": "python-3.14-base",
-        "url": "https://packages.wolfi.dev/os/x86_64/python-3.14-base-3.14.10_git20261125-r0.apk",
-        "version": "3.14.10_git20261125-r0",
+        "url": "https://packages.wolfi.dev/os/x86_64/python-3.14-base-3.14.10_git20261202-r0.apk",
+        "version": "3.14.10_git20261202-r0",
         "architecture": "x86_64",
         "signature": {
           "range": "",
           "checksum": ""
         },
         "control": {
-          "range": "bytes=0-44574",
-          "checksum": "sha1-PxFSW3BMLuCUOoth52P+cHO2tZI="
+          "range": "bytes=0-50127",
+          "checksum": "sha1-CleDTask/JtRFNyN1nCwflt9U6Y="
         },
         "data": {
-          "range": "bytes=44575-13086586",
-          "checksum": "sha256-RTVORDN5f7QqYaFtNw3tI2pgM8Av3u31TaA0GiqAanQ="
+          "range": "bytes=50128-13107611",
+          "checksum": "sha256-mTGfaa6TSBZMz0SUF1zNQZOFjsYjpUYdxAIxKPjlcw8="
         },
-        "checksum": "Q1PxFSW3BMLuCUOoth52P+cHO2tZI="
+        "checksum": "Q1CleDTask/JtRFNyN1nCwflt9U6Y="
       },
       {
         "name": "py3.14-setuptools",
@@ -612,41 +612,41 @@
       },
       {
         "name": "python-3.14-runtime",
-        "url": "https://packages.wolfi.dev/os/x86_64/python-3.14-runtime-3.14.10_git20261125-r0.apk",
-        "version": "3.14.10_git20261125-r0",
+        "url": "https://packages.wolfi.dev/os/x86_64/python-3.14-runtime-3.14.10_git20261202-r0.apk",
+        "version": "3.14.10_git20261202-r0",
         "architecture": "x86_64",
         "signature": {
           "range": "",
           "checksum": ""
         },
         "control": {
-          "range": "bytes=0-44419",
-          "checksum": "sha1-jHJE6pnzND4bMuzvu5ceJSotuRE="
+          "range": "bytes=0-50025",
+          "checksum": "sha1-SqjdSvvTok+wzR0XQEF0y05yvM8="
         },
         "data": {
-          "range": "bytes=44420-46185",
-          "checksum": "sha256-JAwJFSvinGOC3AqjNERV9bJVFhn3+XwFRmEB2xJ6stk="
+          "range": "bytes=50026-51790",
+          "checksum": "sha256-I+ru3FTGiolV00g4I0kTurKX1LCdl006K7k0etrUyhI="
         },
-        "checksum": "Q1jHJE6pnzND4bMuzvu5ceJSotuRE="
+        "checksum": "Q1SqjdSvvTok+wzR0XQEF0y05yvM8="
       },
       {
         "name": "python-3.14",
-        "url": "https://packages.wolfi.dev/os/x86_64/python-3.14-3.14.10_git20261125-r0.apk",
-        "version": "3.14.10_git20261125-r0",
+        "url": "https://packages.wolfi.dev/os/x86_64/python-3.14-3.14.10_git20261202-r0.apk",
+        "version": "3.14.10_git20261202-r0",
         "architecture": "x86_64",
         "signature": {
           "range": "",
           "checksum": ""
         },
         "control": {
-          "range": "bytes=0-44399",
-          "checksum": "sha1-KXeRbxrs2dHTT+wuV18pbJBY1Ks="
+          "range": "bytes=0-50010",
+          "checksum": "sha1-E2mjJnukheaVeEoqaPsjmw2R8o4="
         },
         "data": {
-          "range": "bytes=44400-45861",
-          "checksum": "sha256-RnD/OsUOF5Izih7c66cxi3Y/A8edClPNPCCaFxQ4yYw="
+          "range": "bytes=50011-51472",
+          "checksum": "sha256-KUTGT80M/3cSDfNsyGM0uH7FsiQOPHdt8shPlvh9DnA="
         },
-        "checksum": "Q1KXeRbxrs2dHTT+wuV18pbJBY1Ks="
+        "checksum": "Q1E2mjJnukheaVeEoqaPsjmw2R8o4="
       }
     ]
   }
