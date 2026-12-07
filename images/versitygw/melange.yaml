@@ -8,7 +8,7 @@
 # pins v1.15.0.
 package:
   name: versitygw-hardened
-  version: 1.11.0
+  version: 1.12.0
   epoch: 0
   description: "Versity S3 Gateway (built from source)"
   copyright:
@@ -31,7 +31,7 @@ pipeline:
     with:
       repository: https://github.com/versity/versitygw
       tag: v${{package.version}}
-      expected-commit: e42ae7ab8107201e64e52ee024824e8cab3683b3
+      expected-commit: 830eaa9e09dc69ac2c9305d27bc1682d264f83c9
   - name: Compile static binary
     runs: |
       CGO_ENABLED=0 go build \
