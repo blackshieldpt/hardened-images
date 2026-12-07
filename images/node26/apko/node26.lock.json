@@ -403,41 +403,41 @@
       },
       {
         "name": "node-gyp",
-        "url": "https://packages.wolfi.dev/os/x86_64/node-gyp-13.1.0-r2.apk",
-        "version": "13.1.0-r2",
+        "url": "https://packages.wolfi.dev/os/x86_64/node-gyp-13.1.0-r3.apk",
+        "version": "13.1.0-r3",
         "architecture": "x86_64",
         "signature": {
           "range": "",
           "checksum": ""
         },
         "control": {
-          "range": "bytes=0-2357",
-          "checksum": "sha1-+KlzFUB7BpWXka+5YlRqhZb+kr4="
+          "range": "bytes=0-2874",
+          "checksum": "sha1-3nNzlOBvpckQgjk13TUBrxlAYWA="
         },
         "data": {
-          "range": "bytes=2358-2016482",
-          "checksum": "sha256-7DiCHR5Wv6WLEI/XGBAz5ceQD2+UE0Shq/1Lpf7P0uk="
+          "range": "bytes=2875-2032985",
+          "checksum": "sha256-t4rSgz+OgOsnCgeqLpChJnoU36mm6AZQg3+TquHU3vA="
         },
-        "checksum": "Q1+KlzFUB7BpWXka+5YlRqhZb+kr4="
+        "checksum": "Q13nNzlOBvpckQgjk13TUBrxlAYWA="
       },
       {
         "name": "npm-12",
-        "url": "https://packages.wolfi.dev/os/x86_64/npm-12-12.2.3-r2.apk",
-        "version": "12.2.3-r2",
+        "url": "https://packages.wolfi.dev/os/x86_64/npm-12-12.2.3-r5.apk",
+        "version": "12.2.3-r5",
         "architecture": "x86_64",
         "signature": {
           "range": "",
           "checksum": ""
         },
         "control": {
-          "range": "bytes=0-21635",
-          "checksum": "sha1-U8pibMM/5nmzBA4SaOGpF8TKMxA="
+          "range": "bytes=0-22815",
+          "checksum": "sha1-T/SrE8gAuy2JnxBAYm6gonsfj80="
         },
         "data": {
-          "range": "bytes=21636-2039295",
-          "checksum": "sha256-38cHszhkAXpJJbfHFH815vn4ToG+F/6tsC4rrF1lb9s="
+          "range": "bytes=22816-2047617",
+          "checksum": "sha256-fupy1mlQ9+Dve25Whv+3/DblyWil3J9+eYn5sx41m8U="
         },
-        "checksum": "Q1U8pibMM/5nmzBA4SaOGpF8TKMxA="
+        "checksum": "Q1T/SrE8gAuy2JnxBAYm6gonsfj80="
       }
     ]
   }
