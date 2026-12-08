@@ -479,22 +479,22 @@
       },
       {
         "name": "sqlite-libs",
-        "url": "https://packages.wolfi.dev/os/x86_64/sqlite-libs-3.54.1-r1.apk",
-        "version": "3.54.1-r1",
+        "url": "https://packages.wolfi.dev/os/x86_64/sqlite-libs-3.55.0-r0.apk",
+        "version": "3.55.0-r0",
         "architecture": "x86_64",
         "signature": {
           "range": "",
           "checksum": ""
         },
         "control": {
-          "range": "bytes=0-7097",
-          "checksum": "sha1-ZXhs/q6hCO4kvF/4EYuXG7sF/1k="
+          "range": "bytes=0-8202",
+          "checksum": "sha1-+6G6OV3yVffVgMzfnQzNXGZcpKU="
         },
         "data": {
-          "range": "bytes=7098-990554",
-          "checksum": "sha256-QuoXaxRuwjQ6QTnZDhneItAxU2+cFwpDS6jZQt9A1Fs="
+          "range": "bytes=8203-1012994",
+          "checksum": "sha256-s92lka1kJ3CY0sW/GbxaRKcyBhHNm+wYqsCH2aAGetU="
         },
-        "checksum": "Q1ZXhs/q6hCO4kvF/4EYuXG7sF/1k="
+        "checksum": "Q1+6G6OV3yVffVgMzfnQzNXGZcpKU="
       },
       {
         "name": "zlib",
