@@ -61,22 +61,22 @@
       },
       {
         "name": "go-1.27",
-        "url": "https://packages.wolfi.dev/os/x86_64/go-1.27-1.27.4-r0.apk",
-        "version": "1.27.4-r0",
+        "url": "https://packages.wolfi.dev/os/x86_64/go-1.27-1.27.5-r0.apk",
+        "version": "1.27.5-r0",
         "architecture": "x86_64",
         "signature": {
           "range": "",
           "checksum": ""
         },
         "control": {
-          "range": "bytes=0-14243",
-          "checksum": "sha1-tly/Jm8miOd5uzdVP2IXJ8gALvY="
+          "range": "bytes=0-17446",
+          "checksum": "sha1-VUhy98mHBhflIGG0Ahxlz4E33mY="
         },
         "data": {
-          "range": "bytes=14244-59118694",
-          "checksum": "sha256-A7/xOui8IUKGP89Sh9iaZXGNqwoPsSq6DrxP4bVrq1U="
+          "range": "bytes=17447-59162739",
+          "checksum": "sha256-42r4iKcWDDMsVaqjHhO8uiOwqAF0GIdGeHU6BZ/hkKk="
         },
-        "checksum": "Q1tly/Jm8miOd5uzdVP2IXJ8gALvY="
+        "checksum": "Q1VUhy98mHBhflIGG0Ahxlz4E33mY="
       }
     ]
   }

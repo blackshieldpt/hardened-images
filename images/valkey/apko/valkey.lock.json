@@ -213,41 +213,41 @@
       },
       {
         "name": "openssl-4.0-libcrypto",
-        "url": "https://packages.wolfi.dev/os/x86_64/openssl-4.0-libcrypto-4.0.4-r0.apk",
-        "version": "4.0.4-r0",
+        "url": "https://packages.wolfi.dev/os/x86_64/openssl-4.0-libcrypto-4.0.4-r1.apk",
+        "version": "4.0.4-r1",
         "architecture": "x86_64",
         "signature": {
           "range": "",
           "checksum": ""
         },
         "control": {
-          "range": "bytes=0-38143",
-          "checksum": "sha1-AQ1Av871+Wckmh86XK5imayowws="
+          "range": "bytes=0-38137",
+          "checksum": "sha1-yb+g0LCQBC/CPiZ2V2+RU3Z3FuE="
         },
         "data": {
-          "range": "bytes=38144-2422695",
-          "checksum": "sha256-w2nduSrEPPge3Z6+Zp4EbqFChF+yml3WWOhTiP/ZKIc="
+          "range": "bytes=38138-2422695",
+          "checksum": "sha256-bTQ0CTE5LSNFTuVG8swmjZTyk3+FgSRhkAfMMtfS8ZQ="
         },
-        "checksum": "Q1AQ1Av871+Wckmh86XK5imayowws="
+        "checksum": "Q1yb+g0LCQBC/CPiZ2V2+RU3Z3FuE="
       },
       {
         "name": "openssl-4.0-libssl",
-        "url": "https://packages.wolfi.dev/os/x86_64/openssl-4.0-libssl-4.0.4-r0.apk",
-        "version": "4.0.4-r0",
+        "url": "https://packages.wolfi.dev/os/x86_64/openssl-4.0-libssl-4.0.4-r1.apk",
+        "version": "4.0.4-r1",
         "architecture": "x86_64",
         "signature": {
           "range": "",
           "checksum": ""
         },
         "control": {
-          "range": "bytes=0-38119",
-          "checksum": "sha1-VSzyp6rtsXvK7leYY6TH1jLu9js="
+          "range": "bytes=0-38112",
+          "checksum": "sha1-VHpxfh54SyJGqATPsJCoUlFxRWE="
         },
         "data": {
-          "range": "bytes=38120-595234",
-          "checksum": "sha256-Tp6BbgXjWNAiT8p7x2oCRAmRwd/dJjpupHXPzW8m8c0="
+          "range": "bytes=38113-595231",
+          "checksum": "sha256-3iJino2VZkG+wCjcFjeJg33dKpAWDu8LEi0iPEiddWU="
         },
-        "checksum": "Q1VSzyp6rtsXvK7leYY6TH1jLu9js="
+        "checksum": "Q1VHpxfh54SyJGqATPsJCoUlFxRWE="
       },
       {
         "name": "posix-libc-utils-bin-2.44",
@@ -346,41 +346,41 @@
       },
       {
         "name": "valkey-9.2",
-        "url": "https://packages.wolfi.dev/os/x86_64/valkey-9.2-9.2.1-r0.apk",
-        "version": "9.2.1-r0",
+        "url": "https://packages.wolfi.dev/os/x86_64/valkey-9.2-9.2.2-r0.apk",
+        "version": "9.2.2-r0",
         "architecture": "x86_64",
         "signature": {
           "range": "",
           "checksum": ""
         },
         "control": {
-          "range": "bytes=0-13228",
-          "checksum": "sha1-O6P1fhyGHFwXuzfedmbpsoi9u68="
+          "range": "bytes=0-16032",
+          "checksum": "sha1-KopPQUD/lKwgkmjnT8Gb+nbt1nM="
         },
         "data": {
-          "range": "bytes=13229-2621174",
-          "checksum": "sha256-aYQuh0ionlBIzK4ybLD5XeNkUU/6/3koOsJlZVZkobA="
+          "range": "bytes=16033-2632497",
+          "checksum": "sha256-pk0DxBJSenqkDaQ3mW8hM6rr7KfVcUOkrBtsgkJWkAs="
         },
-        "checksum": "Q1O6P1fhyGHFwXuzfedmbpsoi9u68="
+        "checksum": "Q1KopPQUD/lKwgkmjnT8Gb+nbt1nM="
       },
       {
         "name": "valkey-9.2-cli",
-        "url": "https://packages.wolfi.dev/os/x86_64/valkey-9.2-cli-9.2.1-r0.apk",
-        "version": "9.2.1-r0",
+        "url": "https://packages.wolfi.dev/os/x86_64/valkey-9.2-cli-9.2.2-r0.apk",
+        "version": "9.2.2-r0",
         "architecture": "x86_64",
         "signature": {
           "range": "",
           "checksum": ""
         },
         "control": {
-          "range": "bytes=0-13265",
-          "checksum": "sha1-NlYAcit/Kq8RTXHJCtVImjytG50="
+          "range": "bytes=0-16071",
+          "checksum": "sha1-zF2nkvuML4oDo9sXm47xxEpTPk4="
         },
         "data": {
-          "range": "bytes=13266-718473",
-          "checksum": "sha256-GyFC4xyJCgSol6krRMD6pprxYcRmsiYsAMvOy4yl1Qk="
+          "range": "bytes=16072-721268",
+          "checksum": "sha256-EZ8QUqCjkvVjfbb8DJvoHrz7cBqi7cIg0BMzhwIJ5n4="
         },
-        "checksum": "Q1NlYAcit/Kq8RTXHJCtVImjytG50="
+        "checksum": "Q1zF2nkvuML4oDo9sXm47xxEpTPk4="
       }
     ]
   }
