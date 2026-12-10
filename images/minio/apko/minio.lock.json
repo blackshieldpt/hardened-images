@@ -61,41 +61,41 @@
       },
       {
         "name": "mc",
-        "url": "https://packages.wolfi.dev/os/x86_64/mc-0.20250813.083541-r29.apk",
-        "version": "0.20250813.083541-r29",
+        "url": "https://packages.wolfi.dev/os/x86_64/mc-0.20250813.083541-r30.apk",
+        "version": "0.20250813.083541-r30",
         "architecture": "x86_64",
         "signature": {
           "range": "",
           "checksum": ""
         },
         "control": {
-          "range": "bytes=0-13462",
-          "checksum": "sha1-bJ1QUnjZyraBpJQ89E2OqKiZUIk="
+          "range": "bytes=0-16354",
+          "checksum": "sha1-vvBLZqnuStACH41r+S0aEOcz6BE="
         },
         "data": {
-          "range": "bytes=13463-12614458",
-          "checksum": "sha256-mZk3QQAXHRi0F6zWyyS7lfDfWGI8LkOO5L4luT/Uzis="
+          "range": "bytes=16355-12644859",
+          "checksum": "sha256-EMe4PNzkmQIf7JerK3/X3fXgAR3VL2DrOOSMFImY1kA="
         },
-        "checksum": "Q1bJ1QUnjZyraBpJQ89E2OqKiZUIk="
+        "checksum": "Q1vvBLZqnuStACH41r+S0aEOcz6BE="
       },
       {
         "name": "minio",
-        "url": "https://packages.wolfi.dev/os/x86_64/minio-0.20261207.001036-r0.apk",
-        "version": "0.20261207.001036-r0",
+        "url": "https://packages.wolfi.dev/os/x86_64/minio-0.20261207.001036-r1.apk",
+        "version": "0.20261207.001036-r1",
         "architecture": "x86_64",
         "signature": {
           "range": "",
           "checksum": ""
         },
         "control": {
-          "range": "bytes=0-16907",
-          "checksum": "sha1-riuGxhAMN7/GrPlgN7NAqA2STME="
+          "range": "bytes=0-16910",
+          "checksum": "sha1-qzjnHl+qTCMz08EKcRkfkJ8uS6E="
         },
         "data": {
-          "range": "bytes=16908-41315397",
-          "checksum": "sha256-zK8f5PNcW0hkE9NzMoNiOS2N2gR1Ppg/40aFzQLQ6/k="
+          "range": "bytes=16911-41325422",
+          "checksum": "sha256-okUel+Z/VFuvmSjvy7hn1EnHeuJ6C7SEinH8E7zhV0U="
         },
-        "checksum": "Q1riuGxhAMN7/GrPlgN7NAqA2STME="
+        "checksum": "Q1qzjnHl+qTCMz08EKcRkfkJ8uS6E="
       }
     ]
   }
