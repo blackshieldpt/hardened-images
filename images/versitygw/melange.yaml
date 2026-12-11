@@ -1,6 +1,6 @@
 # Builds versitygw from source (versitygw isn't in Wolfi). Pure-Go, CGO disabled,
-# so the result is a static binary. v1.11.0 carries x/net v0.62.0, x/crypto
-# v0.58.0 and x/text v0.43.0, past GO-2026-6612 (Critical, HTTP/2 flow control,
+# so the result is a static binary. v1.12.0 carries x/net v0.63.0, x/crypto
+# v0.59.0 and x/text v0.44.0, past GO-2026-6612 (Critical, HTTP/2 flow control,
 # fixed in 0.60.0), so no dependency overrides are needed.
 #
 # The 1.7.0 -> 1.8.0 bump is also the fix for amqp091-go: 1.7.0 pinned v1.12.0,

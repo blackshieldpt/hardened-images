@@ -47,6 +47,9 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html) once tagged.
   dropped.
 - `nginx-acme`: lego 5.5.2 -> 5.8.2; the grpc and x/net floors move to v1.85.0 and
   v0.63.0 to match.
+- `clickhouse` 26.8.51.4 -> 26.8.61.11 (26.8 LTS patch release).
+- `mailpit` 1.34.0 -> 1.35.0.
+- `versitygw` 1.11.0 -> 1.12.0.
 
 ## [0.12.1] - 2026-11-06
 
