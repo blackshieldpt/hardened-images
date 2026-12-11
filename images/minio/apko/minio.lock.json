@@ -80,22 +80,22 @@
       },
       {
         "name": "minio",
-        "url": "https://packages.wolfi.dev/os/x86_64/minio-0.20261207.001036-r1.apk",
-        "version": "0.20261207.001036-r1",
+        "url": "https://packages.wolfi.dev/os/x86_64/minio-0.20261210.190649-r1.apk",
+        "version": "0.20261210.190649-r1",
         "architecture": "x86_64",
         "signature": {
           "range": "",
           "checksum": ""
         },
         "control": {
-          "range": "bytes=0-16910",
-          "checksum": "sha1-qzjnHl+qTCMz08EKcRkfkJ8uS6E="
+          "range": "bytes=0-16907",
+          "checksum": "sha1-15IdsW8llnpkMI3tZxifrLdAkVE="
         },
         "data": {
-          "range": "bytes=16911-41325422",
-          "checksum": "sha256-okUel+Z/VFuvmSjvy7hn1EnHeuJ6C7SEinH8E7zhV0U="
+          "range": "bytes=16908-41323278",
+          "checksum": "sha256-LTLpCm5wM+S47dN/y9tWyn3FkCaym+qTVtv6P7JEBPU="
         },
-        "checksum": "Q1qzjnHl+qTCMz08EKcRkfkJ8uS6E="
+        "checksum": "Q115IdsW8llnpkMI3tZxifrLdAkVE="
       }
     ]
   }
