@@ -6,6 +6,13 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html) once tagged.
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-12-11
+
+Minor release: new `postgresql19` image; JDK and nginx rebuilds with security
+fixes; openbao 2.6.6, openbao27 2.7.3, mailpit 1.35.0, versitygw 1.12.0,
+etcd 3.6.17 and valkey 9.2. Read before upgrading: clickhouse moves to the 26.8
+LTS line (26.8.61.11), and manticore 32.1.3 cannot replicate with older nodes.
+
 ### Added
 - **`postgresql19`: PostgreSQL 19** (Wolfi `postgresql-19`), alongside
   `postgresql` (18). A separate image rather than a bump because a data
@@ -1024,7 +1031,8 @@ Two things worth reading before upgrading:
 - `make check-tools` now checks `melange` and `bwrap`; README/Makefile
   inconsistencies corrected.
 
-[Unreleased]: https://github.com/blackshieldpt/hardened-images/compare/v0.12.1...HEAD
+[Unreleased]: https://github.com/blackshieldpt/hardened-images/compare/v0.13.0...HEAD
+[0.13.0]: https://github.com/blackshieldpt/hardened-images/compare/v0.12.1...v0.13.0
 [0.12.1]: https://github.com/blackshieldpt/hardened-images/compare/v0.12.0...v0.12.1
 [0.12.0]: https://github.com/blackshieldpt/hardened-images/compare/v0.11.0...v0.12.0
 [0.11.0]: https://github.com/blackshieldpt/hardened-images/compare/v0.10.2...v0.11.0
