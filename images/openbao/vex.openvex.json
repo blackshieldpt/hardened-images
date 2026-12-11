@@ -149,6 +149,35 @@
       "status": "not_affected",
       "justification": "vulnerable_code_not_present",
       "impact_statement": "2026-10-03: fixed upstream in OpenBao 2.5.4; this image builds a later 2.6 release (package.version in images/openbao/melange.yaml). Reported only by trivy --detection-priority comprehensive, which reads the bao binary's main-module version: the 2.6 module path has no /v2 suffix, so Go cannot stamp the v2.6.x tag and records a v0.0.0 pseudo-version, which compares below every fixed version. Delete with the openbao (2.6) image."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-104088"
+      },
+      "products": [
+        {
+          "@id": "ghcr.io/blackshieldpt/openbao:latest",
+          "subcomponents": [
+            {
+              "@id": "pkg:golang/github.com/openbao/openbao"
+            }
+          ]
+        },
+        {
+          "@id": "ghcr.io/blackshieldpt/openbao:latest-dev",
+          "subcomponents": [
+            {
+              "@id": "pkg:golang/github.com/openbao/openbao"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:golang/github.com/openbao/openbao"
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "2026-12-11: GHSA-rh46-vc3j-w2w3, fixed upstream in OpenBao 2.6.2 (fix commits 1dd5a82a and dd9c19c3 are ancestors of v2.6.6); this image builds a later 2.6 release (package.version in images/openbao/melange.yaml). Reported only by trivy --detection-priority comprehensive, which reads the bao binary's main-module version: the 2.6 module path has no /v2 suffix, so Go cannot stamp the v2.6.x tag and records a v0.0.0 pseudo-version, which compares below every fixed version. Delete with the openbao (2.6) image."
     }
   ]
 }

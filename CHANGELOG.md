@@ -50,6 +50,9 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html) once tagged.
 - `clickhouse` 26.8.51.4 -> 26.8.61.11 (26.8 LTS patch release).
 - `mailpit` 1.34.0 -> 1.35.0.
 - `versitygw` 1.11.0 -> 1.12.0.
+- `openbao`: CVE-2026-104088 (GHSA-rh46-vc3j-w2w3, fixed in 2.6.2) is waived in
+  `images/openbao/vex.openvex.json`. Trivy reports it only because the 2.6 binary
+  carries a v0.0.0 pseudo-version.
 
 ## [0.12.1] - 2026-11-06
 
