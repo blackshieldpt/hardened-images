@@ -213,41 +213,41 @@
       },
       {
         "name": "ncurses-terminfo-base",
-        "url": "https://packages.wolfi.dev/os/x86_64/ncurses-terminfo-base-6.6.20261205-r0.apk",
-        "version": "6.6.20261205-r0",
+        "url": "https://packages.wolfi.dev/os/x86_64/ncurses-terminfo-base-6.6.20261212-r0.apk",
+        "version": "6.6.20261212-r0",
         "architecture": "x86_64",
         "signature": {
           "range": "",
           "checksum": ""
         },
         "control": {
-          "range": "bytes=0-21076",
-          "checksum": "sha1-PpJ0V2aE7Rp8suEHz8Mj5tRDf/A="
+          "range": "bytes=0-21094",
+          "checksum": "sha1-lb5eCOYQkLk/9rdi2/NKsrx3Vdk="
         },
         "data": {
-          "range": "bytes=21077-126874",
-          "checksum": "sha256-PGBmuQmdVT8NNcELyr8zAglLM566X5gHk52g/Nsh/aE="
+          "range": "bytes=21095-126893",
+          "checksum": "sha256-hKP1TfbSVcJkcilEtrpUiCo+jqKSESAhBfv6IewUZjM="
         },
-        "checksum": "Q1PpJ0V2aE7Rp8suEHz8Mj5tRDf/A="
+        "checksum": "Q1lb5eCOYQkLk/9rdi2/NKsrx3Vdk="
       },
       {
         "name": "ncurses",
-        "url": "https://packages.wolfi.dev/os/x86_64/ncurses-6.6.20261205-r0.apk",
-        "version": "6.6.20261205-r0",
+        "url": "https://packages.wolfi.dev/os/x86_64/ncurses-6.6.20261212-r0.apk",
+        "version": "6.6.20261212-r0",
         "architecture": "x86_64",
         "signature": {
           "range": "",
           "checksum": ""
         },
         "control": {
-          "range": "bytes=0-21213",
-          "checksum": "sha1-EgsUllZKNQWIGMYYhtC6Whn2fbw="
+          "range": "bytes=0-21225",
+          "checksum": "sha1-XcMACdjzQsVGgB3IS6OwKw8T+NM="
         },
         "data": {
-          "range": "bytes=21214-637644",
-          "checksum": "sha256-S0xGDCH+fu0S0Leg4BOZNLMFcjIUxHgQjS/hqqwB/m0="
+          "range": "bytes=21226-637948",
+          "checksum": "sha256-Lk+fus76D+A+liJ6pcaHqnApni4r+u+6k0o+Q/H97lU="
         },
-        "checksum": "Q1EgsUllZKNQWIGMYYhtC6Whn2fbw="
+        "checksum": "Q1XcMACdjzQsVGgB3IS6OwKw8T+NM="
       },
       {
         "name": "readline",
