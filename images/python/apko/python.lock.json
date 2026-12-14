@@ -61,60 +61,60 @@
       },
       {
         "name": "glibc-2.44-locale-posix",
-        "url": "https://packages.wolfi.dev/os/x86_64/glibc-2.44-locale-posix-2.44-r33.apk",
-        "version": "2.44-r33",
+        "url": "https://packages.wolfi.dev/os/x86_64/glibc-2.44-locale-posix-2.44-r35.apk",
+        "version": "2.44-r35",
         "architecture": "x86_64",
         "signature": {
           "range": "",
           "checksum": ""
         },
         "control": {
-          "range": "bytes=0-35316",
-          "checksum": "sha1-vijGE6sJoEjWHgkLaRp3EfDauYI="
+          "range": "bytes=0-35627",
+          "checksum": "sha1-AErg4FkozflpR+/JpK2I6+632l8="
         },
         "data": {
-          "range": "bytes=35317-112064",
-          "checksum": "sha256-VUyk1jl1Ww5jQJFWB5FsOfjNPH4GDOE8spl7IxYw3fQ="
+          "range": "bytes=35628-112378",
+          "checksum": "sha256-XZwYOAlkhKq6kle62nsgN5QeQ80ize27DeQ8N71Cohw="
         },
-        "checksum": "Q1vijGE6sJoEjWHgkLaRp3EfDauYI="
+        "checksum": "Q1AErg4FkozflpR+/JpK2I6+632l8="
       },
       {
         "name": "glibc-2.44",
-        "url": "https://packages.wolfi.dev/os/x86_64/glibc-2.44-2.44-r33.apk",
-        "version": "2.44-r33",
+        "url": "https://packages.wolfi.dev/os/x86_64/glibc-2.44-2.44-r35.apk",
+        "version": "2.44-r35",
         "architecture": "x86_64",
         "signature": {
           "range": "",
           "checksum": ""
         },
         "control": {
-          "range": "bytes=0-35558",
-          "checksum": "sha1-t8CWCXCJ3WZLnZ8v1VUQU9nzbVk="
+          "range": "bytes=0-35874",
+          "checksum": "sha1-BrVqcdjq02w+QquK/QAZbOJE5XA="
         },
         "data": {
-          "range": "bytes=35559-3183028",
-          "checksum": "sha256-HNFi2At2lgZvzJ4KmV8Z65MD3JEmxrrfN1Kfkfi61Js="
+          "range": "bytes=35875-3183480",
+          "checksum": "sha256-ogdDUoiax8rq1NjMnVRq1I2OcsI3U/7bgXBtVCYsiQM="
         },
-        "checksum": "Q1t8CWCXCJ3WZLnZ8v1VUQU9nzbVk="
+        "checksum": "Q1BrVqcdjq02w+QquK/QAZbOJE5XA="
       },
       {
         "name": "ld-linux-2.44",
-        "url": "https://packages.wolfi.dev/os/x86_64/ld-linux-2.44-2.44-r33.apk",
-        "version": "2.44-r33",
+        "url": "https://packages.wolfi.dev/os/x86_64/ld-linux-2.44-2.44-r35.apk",
+        "version": "2.44-r35",
         "architecture": "x86_64",
         "signature": {
           "range": "",
           "checksum": ""
         },
         "control": {
-          "range": "bytes=0-35370",
-          "checksum": "sha1-WyAA/DyFrFfHJDgWflZ9bdWqPpY="
+          "range": "bytes=0-35682",
+          "checksum": "sha1-HnreEpw7a9/URK2IMhNkDq5W2Nk="
         },
         "data": {
-          "range": "bytes=35371-175926",
-          "checksum": "sha256-BE+yQN0I4pFEUsX3eemoEQkgPOdgzE/r47gGUkWc8l4="
+          "range": "bytes=35683-176243",
+          "checksum": "sha256-0WRLO7zZte7OAZ991hGZpBIdDdMFdjXc8OZazjYyvo4="
         },
-        "checksum": "Q1WyAA/DyFrFfHJDgWflZ9bdWqPpY="
+        "checksum": "Q1HnreEpw7a9/URK2IMhNkDq5W2Nk="
       },
       {
         "name": "libgcc",
@@ -365,22 +365,22 @@
       },
       {
         "name": "openssl-provider-legacy-allowed",
-        "url": "https://packages.wolfi.dev/os/x86_64/openssl-provider-legacy-allowed-4.1.1-r0.apk",
-        "version": "4.1.1-r0",
+        "url": "https://packages.wolfi.dev/os/x86_64/openssl-provider-legacy-allowed-4.1.1-r1.apk",
+        "version": "4.1.1-r1",
         "architecture": "x86_64",
         "signature": {
           "range": "",
           "checksum": ""
         },
         "control": {
-          "range": "bytes=0-17434",
-          "checksum": "sha1-WdZCWO7E7SQG4j/CsoqY3SjVpO8="
+          "range": "bytes=0-17454",
+          "checksum": "sha1-ymOby+K9RuPqREadHaZbmivjQTU="
         },
         "data": {
-          "range": "bytes=17435-373670",
-          "checksum": "sha256-x+HDP504TH03hvZ5J3PDg2xTQlkLAA/gdFUdqLgc9qo="
+          "range": "bytes=17455-373649",
+          "checksum": "sha256-4c+pgi4BUgTiKP7FWN9CEGVx1AEqcnUXMBZrDiIDSZE="
         },
-        "checksum": "Q1WdZCWO7E7SQG4j/CsoqY3SjVpO8="
+        "checksum": "Q1ymOby+K9RuPqREadHaZbmivjQTU="
       },
       {
         "name": "libbrotlicommon1",
