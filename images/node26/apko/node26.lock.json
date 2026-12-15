@@ -403,22 +403,22 @@
       },
       {
         "name": "nodejs-26",
-        "url": "https://packages.wolfi.dev/os/x86_64/nodejs-26-26.15.0-r0.apk",
-        "version": "26.15.0-r0",
+        "url": "https://packages.wolfi.dev/os/x86_64/nodejs-26-26.15.0-r1.apk",
+        "version": "26.15.0-r1",
         "architecture": "x86_64",
         "signature": {
           "range": "",
           "checksum": ""
         },
         "control": {
-          "range": "bytes=0-24222",
-          "checksum": "sha1-VRSVIsnNSdauNAEnloWWFjMu3W0="
+          "range": "bytes=0-24312",
+          "checksum": "sha1-1jxva2gOCTjuf0dw3wyOOfeTTMs="
         },
         "data": {
-          "range": "bytes=24223-33554973",
-          "checksum": "sha256-EIs2RQtP9TohcJaEJ9EAKBYBkzTEcRNL0EVR6cQrrCw="
+          "range": "bytes=24313-29859679",
+          "checksum": "sha256-zgD7AQ1b6cgrAWDKxYcMhYVWvhi5Qe6ir+NehRCet8k="
         },
-        "checksum": "Q1VRSVIsnNSdauNAEnloWWFjMu3W0="
+        "checksum": "Q11jxva2gOCTjuf0dw3wyOOfeTTMs="
       },
       {
         "name": "node-gyp",
