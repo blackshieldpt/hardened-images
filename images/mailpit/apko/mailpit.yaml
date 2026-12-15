@@ -1,4 +1,4 @@
-# Hardened Mailpit (apko) — upstream static binary repackaged via melange, shell-less, non-root.
+# Hardened Mailpit (apko) — built from source via melange, shell-less, non-root.
 contents:
   repositories:
     - https://packages.wolfi.dev/os

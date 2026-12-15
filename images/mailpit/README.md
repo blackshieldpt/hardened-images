@@ -1,13 +1,15 @@
 # Hardened Mailpit
 
-Wolfi-based hardened Mailpit image, built with melange by repackaging the upstream static release binary (SHA256-pinned), then assembled with apko.
+Wolfi-based hardened Mailpit image, built with melange from source (the upstream tag
+pinned by commit, the web UI built with npm and embedded) and assembled with apko.
+Pure-Go, static (CGO disabled).
 
 ## Details
 
 | Property   | Value |
 |------------|-------|
-| Build      | melange (upstream static release binary) |
-| Version    | 1.32.0 |
+| Build      | melange (from source) |
+| Version    | 1.35.1 |
 | User       | mailpit (UID 65532) |
 | Shell      | none (distroless) |
 | Image size | ~27 MB |
@@ -22,7 +24,7 @@ Wolfi-based hardened Mailpit image, built with melange by repackaging the upstre
 ## Usage
 
 ```bash
-docker run -d -p 1025:1025 -p 8025:8025 hub.blackshield.pt/test_images/mailpit:1.32.0
+docker run -d -p 1025:1025 -p 8025:8025 hub.blackshield.pt/test_images/mailpit:1.35.1
 ```
 
 ## Dev variant
