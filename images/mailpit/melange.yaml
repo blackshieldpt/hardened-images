@@ -1,6 +1,6 @@
 # Builds mailpit from source (instead of repackaging the upstream release binary),
 # so the bundled Go dependencies are whatever upstream's go.mod pins rather than
-# whatever was current when the release binary was cut. v1.35.0 carries x/crypto
+# whatever was current when the release binary was cut. v1.35.1 carries x/crypto
 # v0.61.0, x/net v0.65.0, x/text v0.45.0 and x/image v0.49.0, all past the GO-2026
 # advisories, so no overrides are needed here.
 # Pure-Go (CGO disabled); the Vue UI is built with esbuild via npm
@@ -9,7 +9,7 @@ package:
   name: mailpit-hardened
   version: 1.35.1
   epoch: 0
-  description: "Mailpit SMTP testing server (built from source, patched deps)"
+  description: "Mailpit SMTP testing server (built from source)"
   copyright:
     - license: MIT
 

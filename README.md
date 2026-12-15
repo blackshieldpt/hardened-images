@@ -32,7 +32,7 @@ source lives in `images/<image>/`, with its own README.
 | [openbao](images/openbao/) | `ghcr.io/blackshieldpt/openbao:2.6.6` | OpenBao 2.6, built from source |
 | [openbao27](images/openbao27/) | `ghcr.io/blackshieldpt/openbao27:2.7.3` | OpenBao 2.7, built from source |
 | [manticore](images/manticore/) | `ghcr.io/blackshieldpt/manticore:32.1.3` | Manticore Search, repackaged from the upstream `.deb` |
-| [mailpit](images/mailpit/) | `ghcr.io/blackshieldpt/mailpit:1.35.0` | Mailpit, repackaged from the upstream release binary |
+| [mailpit](images/mailpit/) | `ghcr.io/blackshieldpt/mailpit:1.35.1` | Mailpit, built from source |
 | [redpanda](images/redpanda/) | `ghcr.io/blackshieldpt/redpanda:26.2.2` | Redpanda broker plus `rpk` |
 | [kafka](images/kafka/) | `ghcr.io/blackshieldpt/kafka:4.3.2` | Apache Kafka 4.3 (KRaft) |
 | [kafka44](images/kafka44/) | `ghcr.io/blackshieldpt/kafka44:4.4.0` | Apache Kafka 4.4 (KRaft) |

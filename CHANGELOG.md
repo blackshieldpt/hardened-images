@@ -6,6 +6,20 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html) once tagged.
 
 ## [Unreleased]
 
+### Security
+- `mailpit` 1.35.0 -> 1.35.1: GHSA-9m8h-fcwh-x67p (unbounded size of rewritten
+  proxied stylesheets), plus upstream hardening. Changes clients can notice:
+  - With SMTP auth from `MP_SMTP_AUTH` or `--smtp-auth-accept-any` and a TLS
+    certificate where STARTTLS is optional, PLAIN and LOGIN are now offered only
+    after STARTTLS. With `MP_SMTP_AUTH`, AUTH is required, so a client that does
+    not STARTTLS can no longer send. Set `MP_SMTP_AUTH_ALLOW_INSECURE=true` to
+    keep the old behaviour. A password file (`--smtp-auth-file`) already forced
+    STARTTLS.
+  - A login made before STARTTLS is forgotten; the client must authenticate again.
+  - DATA ends only on `<CR><LF>.<CR><LF>`; a bare-LF terminator no longer does.
+  - SMTP and POP3 each accept at most 100 concurrent connections from one address
+    (IPv6 counted by /64); the limit is not configurable.
+
 ## [0.13.0] - 2026-12-11
 
 Minor release: new `postgresql19` image; JDK and nginx rebuilds with security
