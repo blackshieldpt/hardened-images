@@ -31,6 +31,11 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html) once tagged.
   them all. `vex/KNOWN-UNFIXED.md`: the
   GO-2026-5932 row now covers only minio's `mc` (Wolfi's newest `mc` is built
   with x/crypto v0.57.0).
+- `redpanda`: `rpk`'s klauspost/compress v1.18.7 -> v1.20.5. This fixes
+  GHSA-fpmh-frq8-7rj8 / GO-2026-6865 (High: zstd panic on two-block frames) and
+  an unadvised zstd preallocation sized by the frame header (fixed in 1.20.4),
+  both in code `rpk` runs when it decodes zstd record batches, e.g.
+  `rpk topic consume`.
 
 ## [0.13.0] - 2026-12-11
 
