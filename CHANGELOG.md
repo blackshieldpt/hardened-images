@@ -19,6 +19,16 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html) once tagged.
   - DATA ends only on `<CR><LF>.<CR><LF>`; a bare-LF terminator no longer does.
   - SMTP and POP3 each accept at most 100 concurrent connections from one address
     (IPv6 counted by /64); the limit is not configurable.
+- `etcd`, `redpanda`: x/crypto v0.58.0 -> v0.60.0 and x/net -> v0.64.0 (etcd
+  from v0.62.0, `rpk` from v0.61.0). This clears GO-2026-5932 (x/crypto),
+  GO-2026-7051 and GO-2026-7052 (x/net) in both, and GO-2026-6860 (High)
+  and GO-2026-6866 (Medium) in `rpk`. x/net v0.64.0 requires x/sys v0.50.0 and
+  x/text v0.44.0, so those move in both; in `rpk`, x/term moves to v0.48.0 and
+  x/sync to v0.25.0. CI's scan output never showed these: grype misses them when
+  it scans the image (it finds them in the SBOM), and trivy's printed table is
+  Critical-only, though its JSON report lists them. `vex/KNOWN-UNFIXED.md`: the
+  GO-2026-5932 row now covers only minio's `mc` (Wolfi's newest `mc` is built
+  with x/crypto v0.57.0).
 
 ## [0.13.0] - 2026-12-11
 
