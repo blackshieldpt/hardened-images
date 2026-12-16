@@ -28,7 +28,7 @@ source lives in `images/<image>/`, with its own README.
 | [valkey](images/valkey/) | `ghcr.io/blackshieldpt/valkey:9.2` | Valkey 9.2 |
 | [minio](images/minio/) | `ghcr.io/blackshieldpt/minio:0.20261116.001140` | MinIO object storage plus the `mc` client; the tag follows the Wolfi `minio` package |
 | [nats](images/nats/) | `ghcr.io/blackshieldpt/nats:2.15.2` | NATS server 2.15; the tag follows the Wolfi `nats-server-2.15` package |
-| [clickhouse](images/clickhouse/) | `ghcr.io/blackshieldpt/clickhouse:26.8.61.11` | ClickHouse, repackaged from the upstream static binary |
+| [clickhouse](images/clickhouse/) | `ghcr.io/blackshieldpt/clickhouse:26.8.66.20` | ClickHouse, repackaged from the upstream static binary |
 | [openbao](images/openbao/) | `ghcr.io/blackshieldpt/openbao:2.6.6` | OpenBao 2.6, built from source |
 | [openbao27](images/openbao27/) | `ghcr.io/blackshieldpt/openbao27:2.7.3` | OpenBao 2.7, built from source |
 | [manticore](images/manticore/) | `ghcr.io/blackshieldpt/manticore:32.1.3` | Manticore Search, repackaged from the upstream `.deb` |
