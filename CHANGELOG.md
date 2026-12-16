@@ -24,9 +24,11 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html) once tagged.
   GO-2026-7051 and GO-2026-7052 (x/net) in both, and GO-2026-6860 (High)
   and GO-2026-6866 (Medium) in `rpk`. x/net v0.64.0 requires x/sys v0.50.0 and
   x/text v0.44.0, so those move in both; in `rpk`, x/term moves to v0.48.0 and
-  x/sync to v0.25.0. CI's scan output never showed these: grype misses them when
-  it scans the image (it finds them in the SBOM), and trivy's printed table is
-  Critical-only, though its JSON report lists them. `vex/KNOWN-UNFIXED.md`: the
+  x/sync to v0.25.0. CI's scan table showed only GO-2026-7051 in `rpk`: grype's
+  image scan checks which Go functions each binary links and drops the others
+  because their vulnerable functions are not linked. grype on the SBOM (which
+  carries no symbols) and trivy's JSON report match by module version and list
+  them all. `vex/KNOWN-UNFIXED.md`: the
   GO-2026-5932 row now covers only minio's `mc` (Wolfi's newest `mc` is built
   with x/crypto v0.57.0).
 
