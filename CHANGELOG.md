@@ -7,6 +7,35 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html) once tagged.
 ## [Unreleased]
 
 ### Security
+- `clickhouse` 26.8.61.11 -> 26.8.66.20 (26.8 LTS patch releases). The
+  backports fix access-control bypasses, memory-safety bugs (type confusion in
+  the Redis dictionary source and the BigQuery engine, unchecked
+  MaterializedPostgreSQL message bounds, stack overflow on deep query trees),
+  secrets written to the log (AWS SSO token, hidden named-collection values),
+  and CSV ingestion of an empty unquoted value that overwrote the previous
+  value. Read before upgrading:
+  - Supplying a key that picks where a named collection sends its stored
+    credentials (`url` for `url`/`s3`, `host`/`port` for `remote` and the
+    external databases) now needs `SHOW NAMED COLLECTIONS SECRETS`, even when
+    the collection does not store that key; an absolute `filename` is rejected.
+    Grant the privilege or mark the key `OVERRIDABLE`.
+  - A `bcrypt_password` containing a zero byte is now rejected. Users created
+    with one still accept the part before it (or an empty password) and need a
+    new password.
+  - `Buffer` flushes now run as the user who inserted. If that user has lost
+    `INSERT` on the destination by flush time, the buffered rows are dropped
+    and an error is logged.
+  - More grants are checked: `RESTORE` of a materialized view needs
+    `SELECT, INSERT` on its `TO` table, `RESTORE` into a `table_readonly`
+    MergeTree table fails, `CREATE TABLE ... AS` needs `SELECT` on the source,
+    a `Replicated` database's `collection_name` needs `NAMED COLLECTION`, and a
+    subquery over `system.one` counts against quotas.
+  - `GRANT ... TO CURRENT_USER` fails when no user is in context, for example
+    in a `startup_scripts` entry without `<user>`. Upstream's `config.xml` adds
+    `throw_on_ambiguous_user_or_role_names` (default `false`).
+  - With `max_memory_usage` set, the `max_bytes_ratio_before_external_*`
+    thresholds are now taken against it, so GROUP BY, ORDER BY, JOIN, DISTINCT
+    and IN can spill to disk where they did not before.
 - `mailpit` 1.35.0 -> 1.35.1: GHSA-9m8h-fcwh-x67p (unbounded size of rewritten
   proxied stylesheets), plus upstream hardening. Changes clients can notice:
   - With SMTP auth from `MP_SMTP_AUTH` or `--smtp-auth-accept-any` and a TLS
