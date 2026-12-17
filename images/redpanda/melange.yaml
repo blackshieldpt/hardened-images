@@ -54,9 +54,10 @@ pipeline:
       # These are floor pins and go stale silently — grpc v1.82.1 was clean when it
       # was written and by 26.2.2 it was both behind what upstream pinned (1.83.0)
       # and carrying GHSA-2v4p-qf9q-27wj / GHSA-vp52-pcj8-j9qc. Raise any of them
-      # whenever the scan names the pinned version. `go get mod@vX` sets vX exactly,
-      # so a pin below upstream's go.mod downgrades it ("go: downgraded" in the
-      # build log). klauspost/compress: 1.20.2 fixes GHSA-fpmh-frq8-7rj8 (zstd
+      # whenever the scan names the pinned version, and add a pin when the scan
+      # names an unpinned module whose advisory has a fixed release.
+      # `go get mod@vX` sets vX exactly, so a pin below upstream's go.mod
+      # downgrades it ("go: downgraded" in the build log). klauspost/compress: 1.20.2 fixes GHSA-fpmh-frq8-7rj8 (zstd
       # panic; upstream's v1.19.1 is affected too) and 1.20.4 caps the zstd
       # DecodeAll preallocation a crafted frame header can ask for (compress#1291,
       # no advisory, so the scan will not flag it).
@@ -77,9 +78,18 @@ pipeline:
       # in 0.60.0. x/crypto v0.58.0 is in GO-2026-5932's range and x/net v0.61.0
       # in GO-2026-6860/6866/7051/7052 (fixed by 0.64.0); x/net v0.64.0 requires
       # x/crypto v0.60.0 and x/text v0.44.0 (go get raises x/sys, x/term, x/sync).
+      # mcp-go v0.47.1 follows redirects to any origin with the request body and
+      # session headers, and net/http keeps the bearer token for the same host or
+      # a subdomain (GO-2026-6911; first fixed tag v1.6.0; `rpk cloud mcp proxy`).
+      # otel/trace < 1.47.0 is in GHSA-q7gw-24fr-5p69 and swag/yamlutils < 0.27.1
+      # in GHSA-hwp8-w8pv-xq8f. Neither is reached in practice (otel's code runs
+      # only under an eBPF auto-instrumentation agent, and YAMLToJSON is not
+      # linked), but the fixes are free.
       go get golang.org/x/crypto@v0.60.0 golang.org/x/net@v0.64.0 \
         golang.org/x/text@v0.44.0 github.com/klauspost/compress@v1.20.5 \
-        google.golang.org/grpc@v1.84.0
+        google.golang.org/grpc@v1.84.0 github.com/mark3labs/mcp-go@v1.6.0 \
+        go.opentelemetry.io/otel/trace@v1.47.0 \
+        github.com/go-openapi/swag/yamlutils@v0.27.1
       go mod tidy
       VER=github.com/redpanda-data/redpanda/src/go/rpk/pkg/cli/version
       CONT=github.com/redpanda-data/redpanda/src/go/rpk/pkg/cli/container/containerutil
