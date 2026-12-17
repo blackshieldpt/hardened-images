@@ -7,6 +7,53 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html) once tagged.
 ## [Unreleased]
 
 ### Security
+- `node24` 24.22.3 -> 24.24.0. Fixes the 16 CVEs and 16 GHSAs that Wolfi's
+  advisory data lists as fixed in `nodejs-24` 24.24.0-r0 (4 High, 11 Medium,
+  1 Low, 16 unrated): CVE-2026-123873, CVE-2026-143884, CVE-2026-143936,
+  CVE-2026-143937, CVE-2026-143938, CVE-2026-143940, CVE-2026-143941,
+  CVE-2026-143942, CVE-2026-143943, CVE-2026-143947, CVE-2026-143948,
+  CVE-2026-143949, CVE-2026-144275, CVE-2026-144276, CVE-2026-144277,
+  CVE-2026-144283, GHSA-24gr-q5gw-wc82, GHSA-2vp3-pp86-9qww,
+  GHSA-3479-wg9c-498m, GHSA-58ww-26mh-px25, GHSA-6jgv-42mc-h5qq,
+  GHSA-89p5-9vjw-6269, GHSA-c2mc-f69h-26h2, GHSA-jj97-2fhq-h3wv,
+  GHSA-mvm9-crjf-84fh, GHSA-prx2-6hv7-385f, GHSA-qxfg-8x37-gh54,
+  GHSA-r4mx-ww4m-rpjq, GHSA-r88r-hhvc-ff4q, GHSA-rgf9-prhm-37v7,
+  GHSA-vh47-9q8p-682x, GHSA-xx32-5xrf-97hj. Wolfi moved `nodejs-24` to its
+  non-public enterprise repository on 2026-11-24, so the public package stays at
+  24.22.3 for good; node24 is now built here from source with melange, as a
+  port of Wolfi's last `nodejs-24` recipe (same configure flags and patches,
+  linked against Wolfi's shared OpenSSL 4.0, ICU 79, libuv, c-ares, nghttp2,
+  brotli and zlib). What that changes for you:
+  - **The tag changes from `24` to `24.24.0`** (and `24.24.0-dev`). `:24` and
+    `:24-dev` no longer move and stay on 24.22.3 with the advisories above, so
+    pin the full version or use `:latest`.
+  - Runtime behaviour is unchanged: the same OpenSSL 4.0, ICU 79.1, timezone
+    data (2026f) and libuv, and Wolfi's `/etc/ssl/openssl.cnf` still applies
+    with no `NODE_OPTIONS` needed (11 default TLS ciphers, MD4 available,
+    RC4/DES/3DES/Blowfish refused). npm and node-gyp are still Wolfi's
+    packages (npm 12.x).
+  - Node's compiled-in root store (`--use-bundled-ca`, and the fallback used
+    when the filesystem has no CA store at all) is regenerated from the
+    current `ca-certificates-bundle`: 112 roots instead of 118.
+  - Like the other images built from source, node24 no longer has a committed
+    lockfile: its packages resolve fresh at each build, so a Wolfi update to
+    OpenSSL, ICU, npm or glibc reaches it at the next weekly build, not through
+    the daily relock.
+  - The package keeps Wolfi's name, `nodejs-24` (version 24.24.0-r0, above
+    Wolfi's last public 24.22.3-r2), so grype and trivy keep matching Wolfi's
+    `nodejs-24` advisory data. Wolfi still publishes it (its 24.24.0-r0
+    entries post-date the move), so a future Node 24 advisory shows in this
+    image's scan as before, for as long as Wolfi keeps doing so; the scanners
+    also apply Wolfi's not-affected assessments for `nodejs-24` to this build. `check-updates` tracks the
+    `v24.` tags of nodejs/node and opens the bump as a PR (it moves the
+    version and expected-commit); it no longer reports Wolfi's frozen
+    `nodejs-24` as FROZEN or UNOBTAINABLE, since the image ships this build.
+  - As in the other melange images, the dev variant lists `./packages` in
+    `/etc/apk/repositories` (apk warns when it is missing, and reads a
+    `packages/` directory in the working directory as a repository) and
+    trusts the build's melange key. Do not `apk add nodejs-24` in the dev
+    image: it drops the version pin and `apk upgrade -a` then downgrades to
+    Wolfi's 24.22.3-r2.
 - `clickhouse` 26.8.66.20 -> 26.8.67.13 (26.8 LTS patch release). Fixes server
   crashes (use-after-free in `joinGet` racing with `TRUNCATE`, a data race in
   `PARALLEL WITH`, an `ARRAY JOIN` termination, a shutdown crash with a `text`

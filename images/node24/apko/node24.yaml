@@ -1,4 +1,4 @@
-# Hardened Node.js (apko) — Wolfi nodejs-24, shell-less, non-root.
+# Hardened Node.js (apko) — Node.js 24 built from source via melange (as nodejs-24), shell-less, non-root.
 contents:
   repositories:
     - https://packages.wolfi.dev/os

@@ -1,0 +1,164 @@
+# Builds Node.js 24 from source instead of installing Wolfi's nodejs-24.
+#
+# Wolfi moved nodejs-24 out of its public repository on 2026-11-24 (wolfi-dev/os
+# fa49e7ddaa, "build(nodejs-24): move from os to enterprise-packages"), so the
+# public package is frozen at 24.22.3-r2 while its own advisory data names
+# 24.24.0-r0 as the fix for 16 CVEs and 16 GHSAs.
+#
+# This is a port of Wolfi's last nodejs-24.yaml (24.22.3-r2), main package only:
+# the same configure flags, linked against Wolfi's shared OpenSSL 4.0, ICU,
+# libuv, c-ares, nghttp2, brotli and zlib (so scanners see them and Wolfi's
+# /etc/ssl/openssl.cnf policy applies), and Wolfi's three patches, vendored in
+# this directory. Its -minimal, libnode, oci-entrypoint-compat and -doc
+# subpackages are not built; the image does not use them. npm and node-gyp stay
+# Wolfi's packages, which depend on `nodejs`, provided here.
+#
+# The package keeps Wolfi's name, nodejs-24, at a version above Wolfi's last
+# public build, so apko picks this one and grype/trivy keep matching Wolfi's
+# nodejs-24 advisory data, which is still published. scripts/check-updates.sh
+# skips its index checks for packages built here.
+package:
+  name: nodejs-24
+  # On update, please check if -fdelete-null-pointer-checks is still required.
+  version: 24.24.0
+  epoch: 0
+  description: "Node.js 24 JavaScript runtime (built from source)"
+  copyright:
+    - license: MIT
+  target-architecture:
+    - x86_64
+  dependencies:
+    provides:
+      - nodejs=${{package.full-version}}
+      - cmd:node=${{package.full-version}}
+    runtime:
+      - ca-certificates-bundle
+
+vars:
+  # configure.py flags, as in Wolfi's nodejs-24.
+  configure-flags: >-
+    --prefix=/usr --shared-brotli --shared-zlib --shared-openssl --shared-cares --shared-nghttp2 --shared-libuv --ninja --openssl-use-def-ca-store --with-icu-default-data-dir=$(icu-config --icudatadir) --with-intl=system-icu --openssl-conf-name=openssl_conf
+  openssl-version: "4.0"
+  python-version: 3.13
+
+environment:
+  contents:
+    repositories:
+      - https://packages.wolfi.dev/os
+    keyring:
+      - https://packages.wolfi.dev/os/wolfi-signing.rsa.pub
+    packages:
+      - brotli-dev
+      - build-base
+      - busybox
+      - c-ares-dev
+      - ca-certificates-bundle
+      - glibc-2.44-dev
+      - icu-dev
+      - libuv-dev
+      - linux-headers
+      - nghttp2-dev
+      - openssl-${{vars.openssl-version}}-dev # FTBFS with openssl-hardened-dev due to missing RSA_set0_factors, HMAC_CTX_new, EC_KEY, DSA, EVP_MD_CTX_md
+      - py${{vars.python-version}}-jinja2
+      - py${{vars.python-version}}-setuptools
+      - python-${{vars.python-version}}-base
+      - samurai
+      - wolfi-base
+      - zlib-dev
+  environment:
+    # https://github.com/wolfi-dev/os/issues/34075
+    CFLAGS: -DOPENSSL_NO_ENGINE
+    CXXFLAGS: -fdelete-null-pointer-checks -DOPENSSL_NO_ENGINE
+
+pipeline:
+  - uses: git-checkout
+    with:
+      repository: https://github.com/nodejs/node
+      tag: v${{package.version}}
+      expected-commit: 5ce7963b998f5e944b6f18def1dbe23e7e2e164d
+
+  # Keep PBKDF2 matching Wolfi's PKCS5_PBKDF2_HMAC() under OpenSSL 4:
+  # pass pkcs5=1 so non-approved parameters still work under FIPS
+  - uses: patch
+    with:
+      patches: ncrypto-pbkdf2-pkcs5.patch
+
+  # Backport of V8 f607706154ea for ICU 79, which adds U+1DF95 to the case
+  # closure of U+00DF/U+1E9E: fixes the "Check failed: ch <= 0xffff" abort in
+  # gen-regexp-special-case and makes U+00DF/U+1E9E match U+1DF95 under /iu
+  # and /iv. Drop once deps/v8 contains that commit.
+  - uses: patch
+    with:
+      patches: v8-regexp-special-case-icu79.patch
+
+  # This build uses OpenSSL's CA store by default (--openssl-use-def-ca-store).
+  # In a root filesystem with no CA location at all that store is empty and
+  # every TLS handshake fails. Add the bundled Mozilla roots only in that case;
+  # an existing or explicitly configured store is used as is, and an explicit
+  # --use-openssl-ca keeps its documented meaning.
+  - uses: patch
+    with:
+      patches: openssl-ca-bundled-fallback.patch
+
+  # The compiled-in root list (src/node_root_certs.h) is upstream's copy of
+  # Mozilla's roots at the time of the node release. Regenerate it from the
+  # ca-certificates-bundle in the build environment, so --use-bundled-ca and
+  # the fallback added by openssl-ca-bundled-fallback.patch use Wolfi's bundle.
+  - name: Regenerate the bundled CA roots from ca-certificates-bundle
+    runs: |
+      bundle=/etc/ssl/certs/ca-certificates.crt
+      n=$(grep -c 'BEGIN CERTIFICATE' "$bundle")
+      [ "$n" -gt 100 ] || { echo "unexpected certificate count in $bundle: $n" >&2; exit 1; }
+      {
+        echo '#if defined(NODE_WANT_INTERNALS) && NODE_WANT_INTERNALS'
+        echo
+        echo "/* $n root certificates from ca-certificates-bundle */"
+        awk '
+          /^-----BEGIN CERTIFICATE-----/ { inpem=1 }
+          inpem && /^-----END CERTIFICATE-----/ { printf "\"%s\",\n\n", $0; inpem=0; next }
+          inpem { printf "\"%s\\n\"\n", $0 }
+        ' "$bundle"
+        echo '#endif  // defined(NODE_WANT_INTERNALS) && NODE_WANT_INTERNALS'
+      } > src/node_root_certs.h
+      echo "bundled $n root certificates"
+
+  - name: Configure and build
+    runs: |
+      # Add defines recommended in libuv readme.
+      common_flags="-D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64"
+
+      # Compiling with O2 instead of Os increases binary size by ~10%, but also
+      # increases performance by ~20% according to v8/web-tooling-benchmark.
+      export CFLAGS="${CFLAGS/-Os/-O2} $common_flags"
+      export CXXFLAGS="${CXXFLAGS/-Os/-O2} $common_flags"
+      export CPPFLAGS="${CPPFLAGS/-Os/-O2} $common_flags"
+      python${{vars.python-version}} configure.py ${{vars.configure-flags}} \
+        --without-corepack
+
+      make BUILDTYPE=Release -j$(nproc)
+
+  - runs: |
+      make DESTDIR="${{targets.destdir}}" install
+
+  - uses: strip
+
+  # Drop the bundled npm (Wolfi's npm package is used) and the man page (Wolfi
+  # shipped it in nodejs-24-doc, which the image did not install).
+  - runs: |
+      rm -rf "${{targets.destdir}}"/usr/lib/node_modules
+      rm "${{targets.destdir}}"/usr/bin/npm
+      rm "${{targets.destdir}}"/usr/bin/npx
+      rm -rf "${{targets.destdir}}"/usr/share/man
+
+  - name: Verify the binary reports the version we claim
+    runs: |
+      # Guards against a bump that changes package.version without moving the tag.
+      "${{targets.destdir}}/usr/bin/node" --version | grep -qx "v${{package.version}}"
+
+update:
+  enabled: true
+  github:
+    identifier: nodejs/node
+    use-tag: true
+    tag-filter: "v24."
+    strip-prefix: "v"

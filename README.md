@@ -16,7 +16,7 @@ source lives in `images/<image>/`, with its own README.
 |-------|------|------------|
 | [nginx](images/nginx/) | `ghcr.io/blackshieldpt/nginx:1.31` | nginx (Wolfi `nginx-mainline`) with runtime config templating |
 | [nginx-acme](images/nginx-acme/) | `ghcr.io/blackshieldpt/nginx-acme:1.31` | `nginx` plus lego, which obtains and renews its own ACME certificate |
-| [node24](images/node24/) | `ghcr.io/blackshieldpt/node24:24` | Node.js 24 |
+| [node24](images/node24/) | `ghcr.io/blackshieldpt/node24:24.24.0` | Node.js 24 |
 | [node26](images/node26/) | `ghcr.io/blackshieldpt/node26:26` | Node.js 26 |
 | [go](images/go/) | `ghcr.io/blackshieldpt/go:1.27` | Go 1.27 toolchain |
 | [python](images/python/) | `ghcr.io/blackshieldpt/python:3.14` | CPython 3.14 |
@@ -144,7 +144,7 @@ Build one locally with `make build IMAGE=<name> VARIANT=dev` (likewise `test`,
 ## Building locally
 
 Requires `docker apko melange bubblewrap cosign syft grype trivy jq` (see
-`make check-tools`), plus `gh` for `make check-updates`. melange (used by the 12
+`make check-tools`), plus `gh` for `make check-updates`. melange (used by the 17
 images that build a package from source or ship a melange-packaged entrypoint)
 needs bubblewrap for its build sandbox.
 
@@ -214,8 +214,8 @@ and a tag can exist before its artifact does — Manticore tags releases before
 publishing the matching deb. Half-applying those would ship an image whose tag
 lies about its contents.
 
-A line pin is sometimes deliberate — `node24` exists to track Node 24
-and `node26` to track 26, and `python`/`python-sodium` track Python 3.14
+A line pin is sometimes deliberate — `node26` exists to track Node 26
+(`node24` is held to Node 24 by its melange `tag-filter` instead), and `python`/`python-sodium` track Python 3.14
 while `python315`/`python315-sodium` track 3.15, and `postgresql` tracks
 PostgreSQL 18 while `postgresql19` tracks 19 — so those carry a `# pinned-line`
 marker in `config.env` and are reported as pinned rather than behind.
@@ -265,8 +265,8 @@ Until `RELOCK_DEPLOY_KEY` is set, the relock job no-ops.
    melange images that pin there); or `package.version` in
    `images/<name>/melange.yaml` for images built from source or repackaged from an
    upstream artifact, which declare an `update.github` block (clickhouse, etcd,
-   kafka, kafka44, mailpit, manticore, openbao, openbao27, redpanda, versitygw,
-   zookeeper).
+   kafka, kafka44, mailpit, manticore, node24, openbao, openbao27, redpanda,
+   versitygw, zookeeper).
 3. For an apk-native image, run `make lock IMAGE=<name>` and commit
    `images/<name>/apko/<name>.lock.json` (melange images skip this — they resolve
    fresh at build).

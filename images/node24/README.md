@@ -1,21 +1,24 @@
 # Hardened Node.js 24
 
-Wolfi-based hardened Node.js image, assembled with apko from the Wolfi `nodejs-24` package.
+Wolfi-based hardened Node.js 24 image: Node.js built from source with melange the way
+Wolfi built `nodejs-24` (same configure flags and patches, linked against Wolfi's OpenSSL 4,
+ICU and libuv), assembled with apko. Wolfi stopped publishing `nodejs-24` updates publicly
+on 2026-11-24, so this image no longer uses that package.
 
 ## Details
 
 | Property   | Value |
 |------------|-------|
-| Build      | apko (Wolfi nodejs-24, npm) |
-| Version    | 24 |
+| Build      | melange (Node.js from source) + apko (Wolfi npm) |
+| Version    | 24.24.0 |
 | User       | nonroot (UID 65532) |
 | Shell      | none (distroless) |
-| Image size | ~158 MB |
+| Image size | ~233 MB |
 
 ## Usage
 
 ```bash
-docker run --rm -v $(pwd):/app -w /app hub.blackshield.pt/test_images/node24:24 index.js
+docker run --rm -v $(pwd):/app -w /app hub.blackshield.pt/test_images/node24:24.24.0 index.js
 ```
 
 ## Building applications (multi-stage)
@@ -24,14 +27,14 @@ docker run --rm -v $(pwd):/app -w /app hub.blackshield.pt/test_images/node24:24 
 Use the dev variant for the build stage, then copy artifacts into the prod image:
 
 ```dockerfile
-FROM hub.blackshield.pt/test_images/node24:24-dev AS build
+FROM hub.blackshield.pt/test_images/node24:24.24.0-dev AS build
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci
 COPY . .
 RUN npm run build
 
-FROM hub.blackshield.pt/test_images/node24:24
+FROM hub.blackshield.pt/test_images/node24:24.24.0
 WORKDIR /app
 COPY --from=build /app /app
 CMD ["dist/server.js"]
@@ -56,4 +59,5 @@ Not applicable (runtime image — `docker run ... node --version`)
 ## Notes
 
 - Entrypoint is `/usr/bin/node`; workdir `/app`.
-- `npm` (11.x) is included but cannot self-execute without a shell — invoke via `docker run --entrypoint node IMAGE /usr/bin/npm …` on prod, or use the dev variant for `RUN npm` in a Dockerfile.
+- Tags are the full Node version (`24.24.0`); the old `:24` tag no longer moves.
+- `npm` (12.x) is included but cannot self-execute without a shell — invoke via `docker run --entrypoint node IMAGE /usr/bin/npm …` on prod, or use the dev variant for `RUN npm` in a Dockerfile.
