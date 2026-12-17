@@ -7,6 +7,30 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html) once tagged.
 ## [Unreleased]
 
 ### Security
+- `clickhouse` 26.8.66.20 -> 26.8.67.13 (26.8 LTS patch release). Fixes server
+  crashes (use-after-free in `joinGet` racing with `TRUNCATE`, a data race in
+  `PARALLEL WITH`, an `ARRAY JOIN` termination, a shutdown crash with a `text`
+  index), memory safety in the `DWARF` input format on async inserts, and rows
+  silently lost by an unused `ARRAY JOIN` expression. Read before upgrading:
+  - For a materialized view with `SQL SECURITY DEFINER`, the
+    `engine_file_`/`s3_`/`azure_`/`hdfs_truncate_on_insert` settings for the
+    write into its target now come from the definer's settings profile (server
+    defaults for `SQL SECURITY NONE`); the inserter's own value is ignored. A
+    pipeline that relied on `INSERT ... SETTINGS s3_truncate_on_insert=1` to
+    replace the target now appends to it without error. Set it in the
+    definer's profile instead.
+  - `RENAME TABLE`, `EXCHANGE TABLES` and `RENAME DATABASE` are refused when a
+    row policy restricts the user on a renamed table, unless the user may alter
+    that table's row policies.
+  - `ALTER TABLE ... MODIFY QUERY` with `ON CLUSTER` or in a `Replicated`
+    database now checks access to the new query's tables on the server that
+    receives it.
+  - Upstream's `config.xml` adds
+    `access_control_improvements.inherit_table_secrets_requires_grant` (default
+    `false`, behaviour unchanged); `true` makes `CREATE TABLE ... AS` with
+    secrets require the new `INHERIT TABLE SECRETS` privilege. 26.8.66.20 and
+    older do not know that privilege, so revoke any grant of it before rolling
+    back.
 - `clickhouse` 26.8.61.11 -> 26.8.66.20 (26.8 LTS patch releases). The
   backports fix access-control bypasses, memory-safety bugs (type confusion in
   the Redis dictionary source and the BigQuery engine, unchecked
