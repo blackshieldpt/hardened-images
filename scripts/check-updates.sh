@@ -126,8 +126,8 @@ done
 ## valkey-9.1 was a week old. That is the same rot as the from-source pins, one
 ## level up.
 ##
-## A line pin is often deliberate — `node24` exists to track 24 and
-## `node26` 26, and `python` 3.14 next to `python315` 3.15, so "newer line
+## A line pin is often deliberate — `node26` exists to track 26,
+## and `python` 3.14 next to `python315` 3.15, so "newer line
 ## available" is not drift for them. Mark those in config.env with a trailing
 ## `# pinned-line` and they are reported as pinned rather than behind.
 
@@ -246,9 +246,14 @@ if [ -d "$APKINDEX_CACHE" ] && [ -f "${APKINDEX_CACHE}/APKINDEX" ]; then
     # An unobtainable fix is precise regardless of which package it is in — it
     # means a CVE has a named fix that was never published — so that runs over
     # everything the images declare. Locally-built melange packages
-    # (etcd-hardened, nginx-entrypoint, ...) are absent from the index and drop out.
+    # (etcd-hardened, nginx-entrypoint, ...) are absent from the index and drop out;
+    # one built here under a Wolfi name (node24's nodejs-24, so scanners keep
+    # matching Wolfi's advisories for it) is excluded by name, because the image
+    # ships the local build, not the index's.
+    sed -nE 's/^  name:[[:space:]]*"?([^"[:space:]]+)"?.*/\1/p' images/*/melange.yaml \
+        | LC_ALL=C sort -u > "${APKINDEX_CACHE}/local"
     sed -nE 's/^[[:space:]]+- ([a-z0-9]([a-z0-9._+-]*[a-z0-9])?)$/\1/p' images/*/apko/*.yaml \
-        | sort -u > "${APKINDEX_CACHE}/declared"
+        | LC_ALL=C sort -u | LC_ALL=C comm -23 - "${APKINDEX_CACHE}/local" > "${APKINDEX_CACHE}/declared"
 
     have_secdb=0
     if fetch_secdb; then have_secdb=1; else
