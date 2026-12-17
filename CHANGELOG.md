@@ -83,6 +83,19 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html) once tagged.
   and otel/metric to v1.47.0 (and add otel/log), swag conv/jsonutils/typeutils
   to v0.27.1 (and add swag/pools), go-logr/logr to v1.4.4 and
   go.yaml.in/yaml/v3 to v3.0.5.
+- `etcd` 3.6.17 -> 3.6.18. Fixes an RBAC bypass: a non-nil, zero-length
+  `range_end` was treated as an open-ended range, so a user authorized for a
+  single key could read (`Range`, `Txn` compares) or delete (`DeleteRange`) the
+  keys after it with a hand-built request. Upstream now ships
+  gorilla/websocket v1.5.4-0.20240701034025 and otel/sdk v1.47.0, which clears
+  GHSA-q7gw-24fr-5p69 (GO-2026-6974) and GO-2026-6975 from the image. This
+  image's websocket v1.5.3 and otel/sdk v1.45.0 pins were dropped (they would
+  have downgraded both), as were the x/net and x/crypto pins upstream now
+  matches; grpc stays pinned at v1.84.0. Other upstream changes: peer
+  (rafthttp) read/write timeouts, `--raft-read-timeout` and
+  `--raft-write-timeout` (default 5 s), are now actually applied, so slow peer
+  links get deadlines they did not have before; lease keepalives fail fast on a
+  lost leader; defrag fsyncs the data directory; bbolt v1.4.4.
 
 ## [0.13.0] - 2026-12-11
 

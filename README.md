@@ -37,7 +37,7 @@ source lives in `images/<image>/`, with its own README.
 | [kafka](images/kafka/) | `ghcr.io/blackshieldpt/kafka:4.3.2` | Apache Kafka 4.3 (KRaft) |
 | [kafka44](images/kafka44/) | `ghcr.io/blackshieldpt/kafka44:4.4.0` | Apache Kafka 4.4 (KRaft) |
 | [zookeeper](images/zookeeper/) | `ghcr.io/blackshieldpt/zookeeper:3.9.7` | Apache ZooKeeper, built from source |
-| [etcd](images/etcd/) | `ghcr.io/blackshieldpt/etcd:3.6.17` | etcd, built from source |
+| [etcd](images/etcd/) | `ghcr.io/blackshieldpt/etcd:3.6.18` | etcd, built from source |
 | [versitygw](images/versitygw/) | `ghcr.io/blackshieldpt/versitygw:1.12.0` | Versity S3 Gateway, built from source |
 | [static](images/static/) | `ghcr.io/blackshieldpt/static:1` | Base image for statically linked binaries (see below) |
 
