@@ -65,6 +65,24 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html) once tagged.
   an unadvised zstd preallocation sized by the frame header (fixed in 1.20.4),
   both in code `rpk` runs when it decodes zstd record batches, e.g.
   `rpk topic consume`.
+- `redpanda`: `rpk`'s mcp-go v0.47.1 -> v1.6.0 (GO-2026-6911: `rpk cloud mcp
+  proxy` followed redirects from the MCP server to any origin with the request
+  body, and kept its Cloud bearer token for the same host or a subdomain, even
+  over plain http; redirects are now same-origin only). mcp-go v1 also speaks
+  MCP revision 2026-07-28: `rpk cloud mcp stdio` now answers `server/discover`
+  as well as `initialize`, and `rpk cloud mcp proxy` probes the Cloud server
+  with `server/discover` before falling back to `initialize`. Only a server
+  that rejects the probe as an unknown method, or ignores it, gets the
+  fallback; ignoring it delays the proxy's start by up to 5 s. A server that
+  answers the probe without a revision rpk can use (or with an unsupported
+  version error) makes the proxy exit. The proxy was not tested against
+  Redpanda Cloud. Also otel/trace v1.44.0 -> v1.47.0 (GHSA-q7gw-24fr-5p69; its
+  code runs only under an eBPF auto-instrumentation agent) and
+  go-openapi/swag/yamlutils v0.25.5 -> v0.27.1 (GHSA-hwp8-w8pv-xq8f;
+  `YAMLToJSON` is not linked), which clears those scan rows. These move otel
+  and otel/metric to v1.47.0 (and add otel/log), swag conv/jsonutils/typeutils
+  to v0.27.1 (and add swag/pools), go-logr/logr to v1.4.4 and
+  go.yaml.in/yaml/v3 to v3.0.5.
 
 ## [0.13.0] - 2026-12-11
 
