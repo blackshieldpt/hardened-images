@@ -2,7 +2,7 @@
 #
 # Wolfi's etcd-3.6 has not been rebuilt since 2026-06-03 and is capped at
 # 3.6.12-r1, while its advisory data names fixes in 3.6.13-r1 and 3.6.14-r0 that
-# were never published to the public repo. Building here gets 3.6.14 and, just as
+# were never published to the public repo. Building here tracks upstream and, just as
 # importantly, links against Wolfi's current Go toolchain — the High findings on
 # the apk build were Go stdlib (go1.25.11; fixed in 1.25.12/1.26.5).
 #
@@ -11,7 +11,7 @@
 # code is invisible to both.
 package:
   name: etcd-hardened
-  version: 3.6.17
+  version: 3.6.18
   epoch: 0
   description: "etcd distributed key-value store (built from source)"
   copyright:
@@ -34,7 +34,7 @@ pipeline:
     with:
       repository: https://github.com/etcd-io/etcd
       tag: v${{package.version}}
-      expected-commit: 0689586e360e2c6b46f95ad5634c25d5fa1683db
+      expected-commit: b75920eaf0766ba8c1cb373a6b426a1004986002
   # etcd is a multi-module repo where etcdctl and etcdutl require server via
   # replace directives, so bumping a dep in server alone makes their go.mod
   # inconsistent and the build fails with "updates to go.mod needed". That is why
@@ -42,28 +42,20 @@ pipeline:
   # GHSA-2v4p-qf9q-27wj and GHSA-vp52-pcj8-j9qc (both High). v3.6.16 ships v1.83.2,
   # which fixes both; the v1.84.0 pin below is kept as a floor.
   # The bump is therefore applied to all three modules in lockstep, which keeps the
-  # replace directives consistent. GO-2026-5158 in otel (Medium, risk 0.1) is left.
+  # replace directives consistent.
   - name: Bump vulnerable Go dependencies
     runs: |
       # Lockstep across the three modules — bumping one alone breaks the others.
-      # A floor pin, not a ceiling: raise it whenever the scan names this version.
-      # gorilla/websocket v1.4.2 carries GHSA-w67g-5rqw-f597 (Medium), fixed in
-      # 1.5.3; the otel modules carry GHSA-8wmf-6v46-5gfg (Low), fixed in 1.45.0.
-      # otel's modules are version-locked to each other, so sdk and the two
-      # otlptrace modules move together or the build fails on a mismatch.
-      # x/net v0.58.0 carries GO-2026-6612 (Critical, HTTP/2 flow control), fixed
-      # in 0.60.0. x/crypto v0.58.0 is in GO-2026-5932's range and x/net v0.62.0
-      # in GO-2026-7051/7052 (fixed in 0.64.0). x/net v0.64.0 requires x/crypto
-      # v0.60.0, x/sys v0.50.0 and x/text v0.44.0; go get raises x/sys and x/text.
+      # Raise a pin whenever the scan names its version, and drop it once upstream
+      # ships that version or newer: `go get mod@vX` sets vX exactly, so a pin
+      # left below upstream silently downgrades the module ("go: downgraded" in
+      # the build log). v3.6.18 ships gorilla/websocket v1.5.4-0.20240701034025,
+      # otel/sdk v1.47.0, x/net v0.64.0 and x/crypto v0.60.0, so those pins were
+      # dropped (websocket v1.5.3 and otel/sdk v1.45.0 would have downgraded).
+      # Only grpc is still ahead of upstream (v1.83.2).
       for dir in server etcdctl etcdutl; do
         ( cd "$dir" && GOFLAGS=-mod=mod go get \
             google.golang.org/grpc@v1.84.0 \
-            github.com/gorilla/websocket@v1.5.3 \
-            go.opentelemetry.io/otel/sdk@v1.45.0 \
-            go.opentelemetry.io/otel/exporters/otlp/otlptrace@v1.45.0 \
-            go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc@v1.45.0 \
-            golang.org/x/net@v0.64.0 \
-            golang.org/x/crypto@v0.60.0 \
           && go mod tidy )
       done
   - name: Build etcd, etcdctl and etcdutl
