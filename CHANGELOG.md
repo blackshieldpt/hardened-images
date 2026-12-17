@@ -6,6 +6,15 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html) once tagged.
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-12-17
+
+Minor release: `node24` is now built from source (Node 24.24.0) because Wolfi
+stopped publishing `nodejs-24`, and its tag changes from `24` to `24.24.0`.
+Also clickhouse 26.8.67.13, etcd 3.6.18 (RBAC bypass fix), mailpit 1.35.1, and
+Go dependency fixes in etcd and redpanda's `rpk`. Read before upgrading:
+`node24:24` no longer moves, and the clickhouse 26.8.66/26.8.67 patch releases
+tighten several grant checks (see their entries).
+
 ### Security
 - `node24` 24.22.3 -> 24.24.0. Fixes the 16 CVEs and 16 GHSAs that Wolfi's
   advisory data lists as fixed in `nodejs-24` 24.24.0-r0 (4 High, 11 Medium,
@@ -1193,7 +1202,8 @@ Two things worth reading before upgrading:
 - `make check-tools` now checks `melange` and `bwrap`; README/Makefile
   inconsistencies corrected.
 
-[Unreleased]: https://github.com/blackshieldpt/hardened-images/compare/v0.13.0...HEAD
+[Unreleased]: https://github.com/blackshieldpt/hardened-images/compare/v0.14.0...HEAD
+[0.14.0]: https://github.com/blackshieldpt/hardened-images/compare/v0.13.0...v0.14.0
 [0.13.0]: https://github.com/blackshieldpt/hardened-images/compare/v0.12.1...v0.13.0
 [0.12.1]: https://github.com/blackshieldpt/hardened-images/compare/v0.12.0...v0.12.1
 [0.12.0]: https://github.com/blackshieldpt/hardened-images/compare/v0.11.0...v0.12.0
