@@ -12,7 +12,7 @@
 # into either image.
 package:
   name: openbao27-hardened
-  version: 2.7.3
+  version: 2.7.4
   epoch: 0
   description: "OpenBao secrets manager (built from source) + hardened config"
   copyright:
@@ -35,7 +35,7 @@ pipeline:
     with:
       repository: https://github.com/openbao/openbao
       tag: v${{package.version}}
-      expected-commit: 0439ef5812538733afb277b4445a54706edc1db7
+      expected-commit: d4c90227aed1b223f313500d5aaccef7c39fdc3f
   - name: Bump vulnerable Go dependencies
     runs: |
       # Carried over from the 2.6 image as floors. 2.7.1 already ships grpc
