@@ -69,6 +69,10 @@ your orchestrator: `curl -fsS http://HOST:7070/_health`
 
 ## Notes
 
+- **Patched.** `retention-removal.patch`: a `PutObjectRetention` with an empty
+  `<Retention>` and the governance bypass removes a GOVERNANCE retention (posix
+  backend only), and a retention whose date has passed can be replaced or removed.
+  A COMPLIANCE retention in force is never removed. Upstream 1.12.0 refuses both.
 - **No in-image TLS.** The default listener is plain HTTP — terminate TLS at your
   ingress/proxy, or pass `--cert`/`--key` (and mount the material). Do not expose
   `:7070` untrusted without TLS.

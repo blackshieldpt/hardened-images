@@ -25,5 +25,14 @@ assert_rc0 "authenticated S3 round-trip (create/put/get)" \
     python3 "$(dirname "$0")/../../scripts/s3-roundtrip.py" \
     http://localhost:17070 test testsecret
 check_user
+# retention-removal.patch, on a gateway with versioning (Object Lock needs it)
+docker rm -f "$CONTAINER" >/dev/null
+start -p 17070:7070 --tmpfs /versioning:uid=65532,mode=0755 \
+    -e ROOT_ACCESS_KEY=test -e ROOT_SECRET_KEY=testsecret "$IMAGE" \
+    --health /_health posix --versioning-dir /versioning /data
+wait_http http://localhost:17070/_health 30 || true
+assert_rc0 "a retention is removed or replaced only when it may be" \
+    python3 "$(dirname "$0")/../../scripts/s3-retention.py" \
+    http://localhost:17070 test testsecret
 if [ -n "${DEV:-}" ]; then check_dev curl jq; else check_no_shell; fi
 finish

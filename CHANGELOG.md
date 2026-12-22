@@ -6,6 +6,12 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html) once tagged.
 
 ## [Unreleased]
 
+### Fixed
+- `versitygw` 1.12.0: a `PutObjectRetention` with an empty `<Retention>` and
+  `x-amz-bypass-governance-retention` removes a GOVERNANCE retention (posix
+  backend), and a retention whose date has passed can be replaced or removed
+  (vendored patch). A COMPLIANCE retention in force is still never removed.
+
 ## [0.14.0] - 2026-12-17
 
 Minor release: `node24` is now built from source (Node 24.24.0) because Wolfi

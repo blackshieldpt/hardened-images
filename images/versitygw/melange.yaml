@@ -9,7 +9,7 @@
 package:
   name: versitygw-hardened
   version: 1.12.0
-  epoch: 0
+  epoch: 1
   description: "Versity S3 Gateway (built from source)"
   copyright:
     - license: Apache-2.0
@@ -32,6 +32,14 @@ pipeline:
       repository: https://github.com/versity/versitygw
       tag: v${{package.version}}
       expected-commit: 830eaa9e09dc69ac2c9305d27bc1682d264f83c9
+  # An empty Retention with x-amz-bypass-governance-retention removes a
+  # GOVERNANCE retention, and an expired retention can be replaced or removed;
+  # MinIO does both, upstream refuses both. Removal is for the posix backend
+  # only. Drop once an upstream release does it.
+  - uses: patch
+    with:
+      patches: retention-removal.patch
+
   - name: Compile static binary
     runs: |
       CGO_ENABLED=0 go build \

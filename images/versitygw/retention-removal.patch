@@ -1,0 +1,133 @@
+diff --git a/auth/object_lock.go b/auth/object_lock.go
+index 2ba3799..bedab73 100644
+--- a/auth/object_lock.go
++++ b/auth/object_lock.go
+@@ -15,6 +15,7 @@
+ package auth
+ 
+ import (
++	"bytes"
+ 	"context"
+ 	"encoding/json"
+ 	"encoding/xml"
+@@ -213,6 +214,19 @@ func ParseObjectLockRetentionInput(input []byte) (*s3response.PutObjectRetention
+ 		return nil, s3err.GetAPIError(s3err.ErrMalformedXML)
+ 	}
+ 
++	// An empty Retention element removes the retention. Whether the stored one
++	// may be removed is IsObjectLockRetentionPutAllowed's call. An element with
++	// any content, an unknown or blank child included, is not a removal.
++	var raw struct {
++		Inner []byte `xml:",innerxml"`
++	}
++	if err := xml.Unmarshal(input, &raw); err != nil {
++		return nil, s3err.GetAPIError(s3err.ErrMalformedXML)
++	}
++	if len(bytes.TrimSpace(raw.Inner)) == 0 {
++		return &retention, nil
++	}
++
+ 	if retention.RetainUntilDate.Before(time.Now()) {
+ 		debuglogger.Logf("object lock retain until date must be in the future")
+ 		return nil, s3err.GetInvalidArgumentErr(s3err.InvalidArgPastObjectLockRetainDate, retention.RetainUntilDate.Format(time.RFC3339))
+@@ -231,7 +245,19 @@ func ParseObjectLockRetentionInput(input []byte) (*s3response.PutObjectRetention
+ 	return &retention, nil
+ }
+ 
++// IsObjectLockRetentionRemoval reports whether the request carries neither a
++// mode nor a date: it asks for the retention to be removed.
++func IsObjectLockRetentionRemoval(input *s3response.PutObjectRetentionInput) bool {
++	return input.Mode == "" && input.RetainUntilDate.IsZero()
++}
++
++// ParseObjectLockRetentionInputToJSON returns nil for a removal: the backend
++// deletes the stored retention.
+ func ParseObjectLockRetentionInputToJSON(input *s3response.PutObjectRetentionInput) ([]byte, error) {
++	if IsObjectLockRetentionRemoval(input) {
++		return nil, nil
++	}
++
+ 	data, err := json.Marshal(input)
+ 	if err != nil {
+ 		debuglogger.Logf("parse object lock retention to JSON: %v", err)
+@@ -260,6 +286,12 @@ func IsObjectLockRetentionPutAllowed(ctx fiber.Ctx, be backend.Backend, iam IAMS
+ 		return err
+ 	}
+ 
++	// A retention whose date has passed protects nothing (a delete already
++	// ignores it), so it can be replaced or removed freely, in either mode.
++	if retention.RetainUntilDate != nil && !retention.RetainUntilDate.After(time.Now()) {
++		return nil
++	}
++
+ 	// Pushing the date further out only ever strengthens the lock, so it
+ 	// needs nothing beyond s3:PutObjectRetention — in either mode. Anything
+ 	// that weakens it, an earlier date or a mode change, does not.
+diff --git a/auth/object_lock_removal_test.go b/auth/object_lock_removal_test.go
+new file mode 100644
+index 0000000..9ab74fd
+--- /dev/null
++++ b/auth/object_lock_removal_test.go
+@@ -0,0 +1,28 @@
++package auth
++
++import "testing"
++
++func TestParseObjectLockRetentionInputRemoval(t *testing.T) {
++	for _, body := range []string{"<Retention></Retention>", "<Retention/>"} {
++		in, err := ParseObjectLockRetentionInput([]byte(body))
++		if err != nil {
++			t.Fatalf("%s: %v", body, err)
++		}
++		data, err := ParseObjectLockRetentionInputToJSON(in)
++		if err != nil || data != nil {
++			t.Fatalf("%s: data %q, err %v", body, data, err)
++		}
++	}
++	for _, body := range []string{
++		"<Retention><Mode>GOVERNANCE</Mode></Retention>",
++		"<Retention><Mode></Mode></Retention>",
++		"<Retention><mode>COMPLIANCE</mode></Retention>",
++		"<Retention>x</Retention>",
++		"<Retention><RetainUntilDate>2999-01-01T00:00:00Z</RetainUntilDate></Retention>",
++		"<Retention><Mode>GOVERNANCE</Mode><RetainUntilDate>2001-01-01T00:00:00Z</RetainUntilDate></Retention>",
++	} {
++		if _, err := ParseObjectLockRetentionInput([]byte(body)); err == nil {
++			t.Fatalf("%s: accepted", body)
++		}
++	}
++}
+diff --git a/backend/azure/azure.go b/backend/azure/azure.go
+index 067555c..7f2cd8a 100644
+--- a/backend/azure/azure.go
++++ b/backend/azure/azure.go
+@@ -2575,6 +2575,10 @@ func (az *Azure) GetObjectLockConfiguration(ctx context.Context, bucket string)
+ }
+ 
+ func (az *Azure) PutObjectRetention(ctx context.Context, bucket, object, versionId string, retention []byte) error {
++	// removing a retention is implemented by the posix backend only
++	if len(retention) == 0 {
++		return s3err.GetAPIError(s3err.ErrNotImplemented)
++	}
+ 	if az.isMetaContainer(bucket) {
+ 		return s3err.GetAPIError(s3err.ErrAccessDenied)
+ 	}
+diff --git a/backend/posix/posix.go b/backend/posix/posix.go
+index 0058d7c..2bb55f5 100644
+--- a/backend/posix/posix.go
++++ b/backend/posix/posix.go
+@@ -9580,6 +9580,14 @@ func (p *Posix) PutObjectRetention(ctx context.Context, bucket, object, versionI
+ 		return err
+ 	}
+ 
++	if len(retention) == 0 {
++		err = p.meta.DeleteAttribute(bucket, object, objectRetentionKey)
++		if err != nil && !errors.Is(err, meta.ErrNoSuchKey) {
++			return fmt.Errorf("remove object lock config: %w", err)
++		}
++		return nil
++	}
++
+ 	err = p.meta.StoreAttribute(nil, bucket, object, objectRetentionKey, retention)
+ 	if err != nil {
+ 		return fmt.Errorf("set object lock config: %w", err)
