@@ -9,7 +9,7 @@
 
 ## Status
 
-- **Status**: TODO (written 2026-12-22 at `origin/main` `693b815`).
+- **Status**: DONE, approved 2026-12-22, merged into main at `718d64e` (written at `origin/main` `693b815`).
 - **Priority**: P1: gostorage's plan 139 waits for the published image. **Effort**: S. **Risk**: MED: it changes when an
   Object Lock may be lifted.
 - **Depends on**: none
