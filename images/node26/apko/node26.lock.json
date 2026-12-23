@@ -384,22 +384,22 @@
       },
       {
         "name": "openssl-4.0-libcrypto",
-        "url": "https://packages.wolfi.dev/os/x86_64/openssl-4.0-libcrypto-4.0.4-r6.apk",
-        "version": "4.0.4-r6",
+        "url": "https://packages.wolfi.dev/os/x86_64/openssl-4.0-libcrypto-4.0.5_git20261222-r0.apk",
+        "version": "4.0.5_git20261222-r0",
         "architecture": "x86_64",
         "signature": {
           "range": "",
           "checksum": ""
         },
         "control": {
-          "range": "bytes=0-39446",
-          "checksum": "sha1-M7lzqs+Gp9XQnZ8nfY6bCd7W4z8="
+          "range": "bytes=0-46587",
+          "checksum": "sha1-KoEFJwUisfldNEb4EKyXxbn+Eb4="
         },
         "data": {
-          "range": "bytes=39447-2427453",
-          "checksum": "sha256-B7z/PPyYO6/VkhIwJ1Lenoq+jDfLZz6YZxE8DGzar5A="
+          "range": "bytes=46588-2438643",
+          "checksum": "sha256-0k4zIf2ih/HTL+Cmeg8MNz/zVfd/zDqHIdAcjd0HsJ8="
         },
-        "checksum": "Q1M7lzqs+Gp9XQnZ8nfY6bCd7W4z8="
+        "checksum": "Q1KoEFJwUisfldNEb4EKyXxbn+Eb4="
       },
       {
         "name": "PQC-RFC-10024",
@@ -422,22 +422,22 @@
       },
       {
         "name": "openssl-4.0-libssl",
-        "url": "https://packages.wolfi.dev/os/x86_64/openssl-4.0-libssl-4.0.4-r6.apk",
-        "version": "4.0.4-r6",
+        "url": "https://packages.wolfi.dev/os/x86_64/openssl-4.0-libssl-4.0.5_git20261222-r0.apk",
+        "version": "4.0.5_git20261222-r0",
         "architecture": "x86_64",
         "signature": {
           "range": "",
           "checksum": ""
         },
         "control": {
-          "range": "bytes=0-39423",
-          "checksum": "sha1-ALxpzkgUlIEyAPXj/qqle4zMpyQ="
+          "range": "bytes=0-46538",
+          "checksum": "sha1-8jZNG7C5FwYht0nTZILYZYOEH/M="
         },
         "data": {
-          "range": "bytes=39424-596320",
-          "checksum": "sha256-5Hyme576jQ720Ny+HmrUMWdBTmuaWCfIa2xFX1soBYk="
+          "range": "bytes=46539-608173",
+          "checksum": "sha256-dkp17dnzIkABxhB0LnuUcOAbZ0gjhMQRUqKh/S3FPfM="
         },
-        "checksum": "Q1ALxpzkgUlIEyAPXj/qqle4zMpyQ="
+        "checksum": "Q18jZNG7C5FwYht0nTZILYZYOEH/M="
       },
       {
         "name": "libnghttp2-14",
