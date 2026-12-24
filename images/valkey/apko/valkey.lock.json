@@ -441,41 +441,41 @@
       },
       {
         "name": "valkey-9.2",
-        "url": "https://packages.wolfi.dev/os/x86_64/valkey-9.2-9.2.2-r0.apk",
-        "version": "9.2.2-r0",
+        "url": "https://packages.wolfi.dev/os/x86_64/valkey-9.2-9.2.2-r1.apk",
+        "version": "9.2.2-r1",
         "architecture": "x86_64",
         "signature": {
           "range": "",
           "checksum": ""
         },
         "control": {
-          "range": "bytes=0-16032",
-          "checksum": "sha1-KopPQUD/lKwgkmjnT8Gb+nbt1nM="
+          "range": "bytes=0-16192",
+          "checksum": "sha1-yK+m8uAOYVFgrTlCCNVvxG8s/vE="
         },
         "data": {
-          "range": "bytes=16033-2632497",
-          "checksum": "sha256-pk0DxBJSenqkDaQ3mW8hM6rr7KfVcUOkrBtsgkJWkAs="
+          "range": "bytes=16193-2632457",
+          "checksum": "sha256-tQBe6org6RUpN7i63/ddBLRvWTbSU5DVwNa9pUNkSvs="
         },
-        "checksum": "Q1KopPQUD/lKwgkmjnT8Gb+nbt1nM="
+        "checksum": "Q1yK+m8uAOYVFgrTlCCNVvxG8s/vE="
       },
       {
         "name": "valkey-9.2-cli",
-        "url": "https://packages.wolfi.dev/os/x86_64/valkey-9.2-cli-9.2.2-r0.apk",
-        "version": "9.2.2-r0",
+        "url": "https://packages.wolfi.dev/os/x86_64/valkey-9.2-cli-9.2.2-r1.apk",
+        "version": "9.2.2-r1",
         "architecture": "x86_64",
         "signature": {
           "range": "",
           "checksum": ""
         },
         "control": {
-          "range": "bytes=0-16071",
-          "checksum": "sha1-zF2nkvuML4oDo9sXm47xxEpTPk4="
+          "range": "bytes=0-16229",
+          "checksum": "sha1-+PP5iBMrl2zv/N7MDE2Wa7QHRJU="
         },
         "data": {
-          "range": "bytes=16072-721268",
-          "checksum": "sha256-EZ8QUqCjkvVjfbb8DJvoHrz7cBqi7cIg0BMzhwIJ5n4="
+          "range": "bytes=16230-721215",
+          "checksum": "sha256-WlVnvqVDwjvQytWkie60Fmv9H7IuiQZBUgSVDxXahqQ="
         },
-        "checksum": "Q1zF2nkvuML4oDo9sXm47xxEpTPk4="
+        "checksum": "Q1+PP5iBMrl2zv/N7MDE2Wa7QHRJU="
       }
     ]
   }

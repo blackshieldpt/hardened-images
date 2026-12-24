@@ -155,6 +155,25 @@
         "checksum": "Q1wejRNoZ5CsyDv/MIfI9gtuIJ8fo="
       },
       {
+        "name": "PQC-MLDSA",
+        "url": "https://packages.wolfi.dev/os/x86_64/PQC-MLDSA-1-r0.apk",
+        "version": "1-r0",
+        "architecture": "x86_64",
+        "signature": {
+          "range": "",
+          "checksum": ""
+        },
+        "control": {
+          "range": "bytes=0-1157",
+          "checksum": "sha1-q258WxARLrRuaevYQHSWnYmartM="
+        },
+        "data": {
+          "range": "bytes=1158-2484",
+          "checksum": "sha256-FZB20U//sF3fzafzxT7r5ioIhSw61OCEEkbg7+87nBM="
+        },
+        "checksum": "Q1q258WxARLrRuaevYQHSWnYmartM="
+      },
+      {
         "name": "PQC-MLKEM",
         "url": "https://packages.wolfi.dev/os/x86_64/PQC-MLKEM-1-r0.apk",
         "version": "1-r0",
@@ -174,23 +193,42 @@
         "checksum": "Q1SqDvOUqXV8nKihqSWZfDoodOZMM="
       },
       {
-        "name": "libsodium",
-        "url": "https://packages.wolfi.dev/os/x86_64/libsodium-1.0.23-r0.apk",
-        "version": "1.0.23-r0",
+        "name": "PQC-SLHDSA",
+        "url": "https://packages.wolfi.dev/os/x86_64/PQC-SLHDSA-1-r0.apk",
+        "version": "1-r0",
         "architecture": "x86_64",
         "signature": {
           "range": "",
           "checksum": ""
         },
         "control": {
-          "range": "bytes=0-20337",
-          "checksum": "sha1-5zuYjeadkMGps4TShSclZSeqh2M="
+          "range": "bytes=0-1160",
+          "checksum": "sha1-WMTW5EOQhBR1ZKp3QRl/u3yyMIo="
         },
         "data": {
-          "range": "bytes=20338-373631",
-          "checksum": "sha256-LufGF9k/guRAaH8szaKsszNU07HM3U5YKTXjxM2/Rl4="
+          "range": "bytes=1161-2489",
+          "checksum": "sha256-aJfcHNlF+CLjm7s5KlSmJbcpaTqZJSvjZVaSRCbyezo="
         },
-        "checksum": "Q15zuYjeadkMGps4TShSclZSeqh2M="
+        "checksum": "Q1WMTW5EOQhBR1ZKp3QRl/u3yyMIo="
+      },
+      {
+        "name": "libsodium",
+        "url": "https://packages.wolfi.dev/os/x86_64/libsodium-1.0.23-r1.apk",
+        "version": "1.0.23-r1",
+        "architecture": "x86_64",
+        "signature": {
+          "range": "",
+          "checksum": ""
+        },
+        "control": {
+          "range": "bytes=0-21141",
+          "checksum": "sha1-0kN22FypoteSsAnsmIqPfe/EZfM="
+        },
+        "data": {
+          "range": "bytes=21142-374431",
+          "checksum": "sha256-2U8nXfHkiBF1ITKIMEs5HLvw2E+TM2wIkU4zB0kZQq8="
+        },
+        "checksum": "Q10kN22FypoteSsAnsmIqPfe/EZfM="
       },
       {
         "name": "libstdc++",
@@ -400,44 +438,6 @@
           "checksum": "sha256-s92lka1kJ3CY0sW/GbxaRKcyBhHNm+wYqsCH2aAGetU="
         },
         "checksum": "Q1+6G6OV3yVffVgMzfnQzNXGZcpKU="
-      },
-      {
-        "name": "PQC-MLDSA",
-        "url": "https://packages.wolfi.dev/os/x86_64/PQC-MLDSA-1-r0.apk",
-        "version": "1-r0",
-        "architecture": "x86_64",
-        "signature": {
-          "range": "",
-          "checksum": ""
-        },
-        "control": {
-          "range": "bytes=0-1157",
-          "checksum": "sha1-q258WxARLrRuaevYQHSWnYmartM="
-        },
-        "data": {
-          "range": "bytes=1158-2484",
-          "checksum": "sha256-FZB20U//sF3fzafzxT7r5ioIhSw61OCEEkbg7+87nBM="
-        },
-        "checksum": "Q1q258WxARLrRuaevYQHSWnYmartM="
-      },
-      {
-        "name": "PQC-SLHDSA",
-        "url": "https://packages.wolfi.dev/os/x86_64/PQC-SLHDSA-1-r0.apk",
-        "version": "1-r0",
-        "architecture": "x86_64",
-        "signature": {
-          "range": "",
-          "checksum": ""
-        },
-        "control": {
-          "range": "bytes=0-1160",
-          "checksum": "sha1-WMTW5EOQhBR1ZKp3QRl/u3yyMIo="
-        },
-        "data": {
-          "range": "bytes=1161-2489",
-          "checksum": "sha256-aJfcHNlF+CLjm7s5KlSmJbcpaTqZJSvjZVaSRCbyezo="
-        },
-        "checksum": "Q1WMTW5EOQhBR1ZKp3QRl/u3yyMIo="
       },
       {
         "name": "wolfi-openssl-cbom",

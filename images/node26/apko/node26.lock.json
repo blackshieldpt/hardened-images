@@ -517,22 +517,22 @@
       },
       {
         "name": "npm-12",
-        "url": "https://packages.wolfi.dev/os/x86_64/npm-12-12.2.3-r5.apk",
-        "version": "12.2.3-r5",
+        "url": "https://packages.wolfi.dev/os/x86_64/npm-12-12.2.3-r6.apk",
+        "version": "12.2.3-r6",
         "architecture": "x86_64",
         "signature": {
           "range": "",
           "checksum": ""
         },
         "control": {
-          "range": "bytes=0-22815",
-          "checksum": "sha1-T/SrE8gAuy2JnxBAYm6gonsfj80="
+          "range": "bytes=0-22864",
+          "checksum": "sha1-dWinDCFOeuJwTH7mFcMvL1WkjU4="
         },
         "data": {
-          "range": "bytes=22816-2047617",
-          "checksum": "sha256-fupy1mlQ9+Dve25Whv+3/DblyWil3J9+eYn5sx41m8U="
+          "range": "bytes=22865-2045693",
+          "checksum": "sha256-25IIJQPLsR5hNTZhpx3bHoTxQKu9qzMu6lZ6LmVo98o="
         },
-        "checksum": "Q1T/SrE8gAuy2JnxBAYm6gonsfj80="
+        "checksum": "Q1dWinDCFOeuJwTH7mFcMvL1WkjU4="
       }
     ]
   }
