@@ -4,14 +4,14 @@
 # the hardened overlay (config.d/hardened.xml) is read from images/clickhouse via --source-dir.
 package:
   name: clickhouse-hardened
-  version: 26.8.67.13
+  version: 26.8.77.10
   epoch: 0
   description: "ClickHouse server (upstream static binary repackaged)"
   copyright:
     - license: Apache-2.0
 
 vars:
-  sha256: 0f248e7b69d72572d06a4a2169cc91fb48466133dd89495b7c144771ce9381ea
+  sha256: 8b48a9e5e18e2339254fd1ac8f84cdbf1cb3bbb5f4ad9ceb32fc03e228313998
   config_sha256: 5d647dd23ca7ad5464d26c0e98b04e8325d6f620288e699d99cca237852e3a30
   users_sha256: 598db9a19791a8ce4206db3ed1537c68552fc455b587cefdf588d61d675d20c7
 
