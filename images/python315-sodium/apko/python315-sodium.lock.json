@@ -80,60 +80,60 @@
       },
       {
         "name": "glibc-2.44-locale-posix",
-        "url": "https://packages.wolfi.dev/os/x86_64/glibc-2.44-locale-posix-2.44-r41.apk",
-        "version": "2.44-r41",
+        "url": "https://packages.wolfi.dev/os/x86_64/glibc-2.44-locale-posix-2.44-r43.apk",
+        "version": "2.44-r43",
         "architecture": "x86_64",
         "signature": {
           "range": "",
           "checksum": ""
         },
         "control": {
-          "range": "bytes=0-36650",
-          "checksum": "sha1-+JIrDO3vciUUywLt6E+tV+0YW4Y="
+          "range": "bytes=0-36827",
+          "checksum": "sha1-mwyNUYfoW7CwcgBBx8ZqE4Q/tS0="
         },
         "data": {
-          "range": "bytes=36651-113197",
-          "checksum": "sha256-MHtE3Vgem5VZXKyufjsBounZbnKZxqxs0VIlmP/4Uq4="
+          "range": "bytes=36828-113365",
+          "checksum": "sha256-tmEVALpj0UZUM+0LClj4IGelSBrO9/9Pl/ZuS+qC8AQ="
         },
-        "checksum": "Q1+JIrDO3vciUUywLt6E+tV+0YW4Y="
+        "checksum": "Q1mwyNUYfoW7CwcgBBx8ZqE4Q/tS0="
       },
       {
         "name": "glibc-2.44",
-        "url": "https://packages.wolfi.dev/os/x86_64/glibc-2.44-2.44-r41.apk",
-        "version": "2.44-r41",
+        "url": "https://packages.wolfi.dev/os/x86_64/glibc-2.44-2.44-r43.apk",
+        "version": "2.44-r43",
         "architecture": "x86_64",
         "signature": {
           "range": "",
           "checksum": ""
         },
         "control": {
-          "range": "bytes=0-36900",
-          "checksum": "sha1-ITaUIs4dQL4NKYHbIKCr0XIZtT0="
+          "range": "bytes=0-37076",
+          "checksum": "sha1-kbaIlA4d7hY0UEl7LL7uPjm/eAE="
         },
         "data": {
-          "range": "bytes=36901-3184012",
-          "checksum": "sha256-GJK5EBDl2bobO3geC/Msze1jImj08buYv+uq40j7esw="
+          "range": "bytes=37077-3184183",
+          "checksum": "sha256-TzHYcx93LVTKsgd8YOd09o/yKi/LqGP4O89KWdyA3qc="
         },
-        "checksum": "Q1ITaUIs4dQL4NKYHbIKCr0XIZtT0="
+        "checksum": "Q1kbaIlA4d7hY0UEl7LL7uPjm/eAE="
       },
       {
         "name": "ld-linux-2.44",
-        "url": "https://packages.wolfi.dev/os/x86_64/ld-linux-2.44-2.44-r41.apk",
-        "version": "2.44-r41",
+        "url": "https://packages.wolfi.dev/os/x86_64/ld-linux-2.44-2.44-r43.apk",
+        "version": "2.44-r43",
         "architecture": "x86_64",
         "signature": {
           "range": "",
           "checksum": ""
         },
         "control": {
-          "range": "bytes=0-36701",
-          "checksum": "sha1-hUtIgKGXRMbQlTe+MKZb8MlciSc="
+          "range": "bytes=0-36880",
+          "checksum": "sha1-9+V1HsZCtxLoFXPn49x2YmVHwDM="
         },
         "data": {
-          "range": "bytes=36702-177043",
-          "checksum": "sha256-gcRy7enYxU1iwsVbLuAOEOHjf/LOtjd+n7gPbCc1UYE="
+          "range": "bytes=36881-177226",
+          "checksum": "sha256-6FO/gFNhj7RMadVCGX2Z2xjRDVKjYtbaIW8JrnYMFPo="
         },
-        "checksum": "Q1hUtIgKGXRMbQlTe+MKZb8MlciSc="
+        "checksum": "Q19+V1HsZCtxLoFXPn49x2YmVHwDM="
       },
       {
         "name": "libmagic",
