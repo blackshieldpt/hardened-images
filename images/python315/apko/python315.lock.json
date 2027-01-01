@@ -118,41 +118,41 @@
       },
       {
         "name": "libgcc",
-        "url": "https://packages.wolfi.dev/os/x86_64/libgcc-16.2.0-r5.apk",
-        "version": "16.2.0-r5",
+        "url": "https://packages.wolfi.dev/os/x86_64/libgcc-16.2.0-r6.apk",
+        "version": "16.2.0-r6",
         "architecture": "x86_64",
         "signature": {
           "range": "",
           "checksum": ""
         },
         "control": {
-          "range": "bytes=0-19781",
-          "checksum": "sha1-u+PM7EtOrS8BQarHdsB57bgL/qo="
+          "range": "bytes=0-22907",
+          "checksum": "sha1-Poz6jmGpb3IDUMXOBWPm6VtP+DA="
         },
         "data": {
-          "range": "bytes=19782-115368",
-          "checksum": "sha256-jXRFJoB9UfLQtTSXFzpksCukITQ9cKAIHgwkgEsFyJ8="
+          "range": "bytes=22908-118345",
+          "checksum": "sha256-ArpxVLsHorKkv2V+KG8Mzc4FlbtrVX+CbvHNUpLoGmo="
         },
-        "checksum": "Q1u+PM7EtOrS8BQarHdsB57bgL/qo="
+        "checksum": "Q1Poz6jmGpb3IDUMXOBWPm6VtP+DA="
       },
       {
         "name": "libstdc++",
-        "url": "https://packages.wolfi.dev/os/x86_64/libstdc++-16.2.0-r5.apk",
-        "version": "16.2.0-r5",
+        "url": "https://packages.wolfi.dev/os/x86_64/libstdc++-16.2.0-r6.apk",
+        "version": "16.2.0-r6",
         "architecture": "x86_64",
         "signature": {
           "range": "",
           "checksum": ""
         },
         "control": {
-          "range": "bytes=0-19791",
-          "checksum": "sha1-wNvmDlIci7wQC7IqQABk22WJfmQ="
+          "range": "bytes=0-22920",
+          "checksum": "sha1-QsNNZMym+t5fsu4d/m3yqhR5T54="
         },
         "data": {
-          "range": "bytes=19792-1269896",
-          "checksum": "sha256-d8Ec0jl6YBxSUegUzBxoAsES1EUf2dfFKmiircBI6Xk="
+          "range": "bytes=22921-1272726",
+          "checksum": "sha256-hDmuTzAtKWNBBGtlgBVnUWn6owD6ooTwQyYvpmrCstg="
         },
-        "checksum": "Q1wNvmDlIci7wQC7IqQABk22WJfmQ="
+        "checksum": "Q1QsNNZMym+t5fsu4d/m3yqhR5T54="
       },
       {
         "name": "mpdecimal",
@@ -631,22 +631,22 @@
       },
       {
         "name": "python-3.15-base",
-        "url": "https://packages.wolfi.dev/os/x86_64/python-3.15-base-3.15.3_git20261225-r0.apk",
-        "version": "3.15.3_git20261225-r0",
+        "url": "https://packages.wolfi.dev/os/x86_64/python-3.15-base-3.15.3_git20270101-r0.apk",
+        "version": "3.15.3_git20270101-r0",
         "architecture": "x86_64",
         "signature": {
           "range": "",
           "checksum": ""
         },
         "control": {
-          "range": "bytes=0-42274",
-          "checksum": "sha1-8ioCyjnBEfzsEJSOleSEsGB1Ve0="
+          "range": "bytes=0-49034",
+          "checksum": "sha1-vfU+stXY8qoxaTvx5CLzYuenrS4="
         },
         "data": {
-          "range": "bytes=42275-14176014",
-          "checksum": "sha256-xqelHm61uXZHxLAnoaH0kwzaqzhY3WcSP8wDlCjN13U="
+          "range": "bytes=49035-14174032",
+          "checksum": "sha256-Y4gT2PZtfW95R8ZhGIgqpJcKrvZYKgYc8C7Rjm2AcW4="
         },
-        "checksum": "Q18ioCyjnBEfzsEJSOleSEsGB1Ve0="
+        "checksum": "Q1vfU+stXY8qoxaTvx5CLzYuenrS4="
       },
       {
         "name": "py3.15-setuptools",
@@ -707,41 +707,41 @@
       },
       {
         "name": "python-3.15-runtime",
-        "url": "https://packages.wolfi.dev/os/x86_64/python-3.15-runtime-3.15.3_git20261225-r0.apk",
-        "version": "3.15.3_git20261225-r0",
+        "url": "https://packages.wolfi.dev/os/x86_64/python-3.15-runtime-3.15.3_git20270101-r0.apk",
+        "version": "3.15.3_git20270101-r0",
         "architecture": "x86_64",
         "signature": {
           "range": "",
           "checksum": ""
         },
         "control": {
-          "range": "bytes=0-42187",
-          "checksum": "sha1-nLOVJ0XrjiUcTHqE7UA4PGMVMVI="
+          "range": "bytes=0-48944",
+          "checksum": "sha1-eZkVMpbFe3cV9/fhlv4Cu8KMiEE="
         },
         "data": {
-          "range": "bytes=42188-43749",
-          "checksum": "sha256-f2r1gOIZkx5qgiG3kzDr2tY6OdBnSLTBQnsUj+R99eA="
+          "range": "bytes=48945-50505",
+          "checksum": "sha256-ePd9lREErVioxcGop6/L0xeW/wuUw/W2OFs4CSQIVzc="
         },
-        "checksum": "Q1nLOVJ0XrjiUcTHqE7UA4PGMVMVI="
+        "checksum": "Q1eZkVMpbFe3cV9/fhlv4Cu8KMiEE="
       },
       {
         "name": "python-3.15",
-        "url": "https://packages.wolfi.dev/os/x86_64/python-3.15-3.15.3_git20261225-r0.apk",
-        "version": "3.15.3_git20261225-r0",
+        "url": "https://packages.wolfi.dev/os/x86_64/python-3.15-3.15.3_git20270101-r0.apk",
+        "version": "3.15.3_git20270101-r0",
         "architecture": "x86_64",
         "signature": {
           "range": "",
           "checksum": ""
         },
         "control": {
-          "range": "bytes=0-42168",
-          "checksum": "sha1-VfZhlj4pFhIjsLKEHzh8qQSLDU0="
+          "range": "bytes=0-48920",
+          "checksum": "sha1-HZrcfnD6qy+JiDzr8HQrkd1z4TE="
         },
         "data": {
-          "range": "bytes=42169-43433",
-          "checksum": "sha256-NdziSvm0r1Q8WynUpk6dJ5dr+90kuvNLaHvZcKQ+gr4="
+          "range": "bytes=48921-50183",
+          "checksum": "sha256-Ys0yXcnCxH3gzHiq5nFAAPuGB1CfdWnXTrnSJMmaMn4="
         },
-        "checksum": "Q1VfZhlj4pFhIjsLKEHzh8qQSLDU0="
+        "checksum": "Q1HZrcfnD6qy+JiDzr8HQrkd1z4TE="
       }
     ]
   }
