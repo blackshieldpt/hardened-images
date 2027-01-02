@@ -8,12 +8,12 @@ IMAGES := nginx nginx-acme node24 node26 go python python-sodium python315 pytho
 # toolchain. Pass VARIANT=dev to any per-image target.
 VARIANT ?=
 
-.PHONY: help build test sbom scan push sign verify publish upload-sbom lock \
+.PHONY: help build test sbom scan push manifest sign verify publish upload-sbom lock \
         build-all test-all scan-all lock-all check-tools check-updates
 
 help:
-	@echo "Targets (IMAGE=<name> [VARIANT=dev]):"
-	@echo "  build   test   sbom   scan   push   sign   verify   lock"
+	@echo "Targets (IMAGE=<name> [VARIANT=dev] [ARCH=aarch64]):"
+	@echo "  build   test   sbom   scan   push   manifest   sign   verify   lock"
 	@echo "  publish                 build + test + scan + sbom (CI pushes/signs separately)"
 	@echo "  build-all test-all scan-all lock-all"
 	@echo "  check-tools"
@@ -57,6 +57,11 @@ scan:
 push:
 	@test -n "$(IMAGE)" || { echo "IMAGE is required"; exit 1; }
 	@./scripts/push.sh $(IMAGE) $(VARIANT)
+
+# Join the pushed amd64 + arm64 images into the public multi-arch tags.
+manifest:
+	@test -n "$(IMAGE)" || { echo "IMAGE is required"; exit 1; }
+	@./scripts/manifest.sh $(IMAGE) $(VARIANT)
 
 sign:
 	@test -n "$(IMAGE)" || { echo "IMAGE is required"; exit 1; }

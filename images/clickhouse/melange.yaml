@@ -11,7 +11,8 @@ package:
     - license: Apache-2.0
 
 vars:
-  sha256: 8b48a9e5e18e2339254fd1ac8f84cdbf1cb3bbb5f4ad9ceb32fc03e228313998
+  sha256_x86_64: 8b48a9e5e18e2339254fd1ac8f84cdbf1cb3bbb5f4ad9ceb32fc03e228313998
+  sha256_aarch64: bc856ae75782d9b0e687525b57036c1740ca4d82adf92c5c752d4a112e9a5e5a
   config_sha256: 5d647dd23ca7ad5464d26c0e98b04e8325d6f620288e699d99cca237852e3a30
   users_sha256: 598db9a19791a8ce4206db3ed1537c68552fc455b587cefdf588d61d675d20c7
 
@@ -29,10 +30,14 @@ environment:
 
 pipeline:
   - runs: |
+      case "${{build.arch}}" in
+        x86_64)  sha256="${{vars.sha256_x86_64}}" ;;
+        aarch64) sha256="${{vars.sha256_aarch64}}" ;;
+      esac
       curl -fsSL --retry 5 --retry-all-errors \
-        "https://packages.clickhouse.com/tgz/stable/clickhouse-common-static-${{package.version}}-amd64.tgz" \
+        "https://packages.clickhouse.com/tgz/stable/clickhouse-common-static-${{package.version}}-${{build.goarch}}.tgz" \
         -o ch.tgz
-      echo "${{vars.sha256}}  ch.tgz" | sha256sum -c -
+      echo "${sha256}  ch.tgz" | sha256sum -c -
       tar xzf ch.tgz
       install -Dm0755 "clickhouse-common-static-${{package.version}}/usr/bin/clickhouse" \
         "${{targets.destdir}}/usr/bin/clickhouse"

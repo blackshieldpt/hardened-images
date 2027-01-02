@@ -12,14 +12,12 @@ IMAGE="${1:?Usage: sign.sh <image-name> [prod|dev]}"
 VARIANT="${2:-prod}"
 SUF="$(variant_suffix "$VARIANT")"
 
-VERSION="$(resolve_version "$IMAGE")"
-
-FULL_TAG="${REGISTRY}/${IMAGE_PREFIX}/${IMAGE}:${VERSION}${SUF}"
 REPORT_DIR="${ROOT_DIR}/reports/${IMAGE}"
 
-DIGEST=$(docker inspect --format='{{index .RepoDigests 0}}' "${FULL_TAG}" 2>/dev/null)
+# The multi-arch image (written by manifest.sh), then each architecture's own.
+DIGEST="$(tr -d '[:space:]' < "${REPORT_DIR}/digest${SUF}.txt" 2>/dev/null || true)"
 if [ -z "$DIGEST" ]; then
-    echo "ERROR: No repo digest found. Push the image first."
+    echo "ERROR: No digest recorded. Run manifest.sh first."
     exit 1
 fi
 
@@ -59,23 +57,29 @@ retry_cosign() {
     return 1
 }
 
-echo "==> Signing ${DIGEST}"
-retry_cosign cosign sign --yes ${COSIGN_ARGS[@]+"${COSIGN_ARGS[@]}"} "${DIGEST}"
+sign() {  # <ref>
+    echo "==> Signing $1"
+    retry_cosign cosign sign --yes ${COSIGN_ARGS[@]+"${COSIGN_ARGS[@]}"} "$1"
+}
 
-if [ -f "${REPORT_DIR}/sbom-cyclonedx${SUF}.json" ]; then
-    echo "==> Attaching SBOM attestation"
+attest() {  # <ref> <type> <predicate>
+    echo "==> Attaching $2 attestation to $1"
     retry_cosign cosign attest --yes ${COSIGN_ARGS[@]+"${COSIGN_ARGS[@]}"} \
-        --predicate "${REPORT_DIR}/sbom-cyclonedx${SUF}.json" \
-        --type cyclonedx \
-        "${DIGEST}"
-fi
+        --predicate "$3" --type "$2" "$1"
+}
 
-if [ -f "${REPORT_DIR}/provenance${SUF}.json" ]; then
-    echo "==> Attaching SLSA provenance attestation"
-    retry_cosign cosign attest --yes ${COSIGN_ARGS[@]+"${COSIGN_ARGS[@]}"} \
-        --predicate "${REPORT_DIR}/provenance${SUF}.json" \
-        --type slsaprovenance1 \
-        "${DIGEST}"
-fi
+sign "$DIGEST"
+
+# Each architecture's SBOM and provenance go on its own image and on the
+# multi-arch one, which is what a tag resolves to when a consumer verifies it.
+for arch in $ARCHES; do
+    dir="${REPORT_DIR}/$(docker_arch "$arch")"
+    arch_digest="$(tr -d '[:space:]' < "${dir}/digest${SUF}.txt")"
+    sign "$arch_digest"
+    for ref in "$arch_digest" "$DIGEST"; do
+        attest "$ref" cyclonedx "${dir}/sbom-cyclonedx${SUF}.json"
+        attest "$ref" slsaprovenance1 "${dir}/provenance${SUF}.json"
+    done
+done
 
 echo "==> Signed: ${DIGEST}"

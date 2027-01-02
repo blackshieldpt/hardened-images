@@ -11,7 +11,6 @@ source "$ROOT_DIR/scripts/common.sh"
 
 IMAGE="${1:?Usage: build.sh <image-name> [prod|dev]}"
 VARIANT="${2:-prod}"
-ARCH="${ARCH:-x86_64}"
 SUF="$(variant_suffix "$VARIANT")"
 
 # Reproducible builds: pin melange/apko file + layer timestamps to the source
@@ -58,7 +57,7 @@ rm -f "$TARBALL"
 # reproducible until the lockfile is committed.
 REPORT_DIR="${ROOT_DIR}/reports/${IMAGE}"
 mkdir -p "$REPORT_DIR"
-COMMITTED_LOCK="images/${IMAGE}/apko/${IMAGE}${SUF}.lock.json"
+COMMITTED_LOCK="$(lock_path "$IMAGE" "$SUF" "$ARCH")"
 if [ -f "$COMMITTED_LOCK" ] && [ ! -f "$MELANGE_CONFIG" ]; then
     LOCKFILE="$COMMITTED_LOCK"
     echo "==> Using committed lockfile ${COMMITTED_LOCK}"

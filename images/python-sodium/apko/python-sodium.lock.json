@@ -2,7 +2,7 @@
   "version": "v1",
   "config": {
     "name": "images/python-sodium/apko/python-sodium.yaml",
-    "checksum": "sha256-IqKPEnias0q7iecbFF6+oRZV3nUfIzRpdxGIdyYcJJg="
+    "checksum": "sha256-TzPoojNwMsWa2waRUYa6NRrIBPcW2Ku143h2l8W0TWI="
   },
   "contents": {
     "keyring": [

@@ -62,7 +62,7 @@ if [ -f "$MEL" ] && grep -qE '^    identifier:' "$MEL"; then
         sed -i -E "s/^  version: .*/  version: ${NEW}/" "$MEL"
         sed -i -E "s/^      expected-commit: .*/      expected-commit: ${obj}/" "$MEL"
         note "expected-commit -> ${obj}"
-    elif grep -qE '^  sha256:|^  deb_sha256:' "$MEL"; then
+    elif grep -qE '^  (deb_)?sha256_x86_64:|^  sha256:' "$MEL"; then
         # Artifact-hash images. The URL has to be reconstructed per image, and
         # manticore's filename embeds an opaque upstream build id that only its
         # apt index knows — so those are reported rather than half-applied.

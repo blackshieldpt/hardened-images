@@ -57,6 +57,183 @@ env:
 
 jobs:
   build:
+    # Native runners for both: melange and the smoke tests run the target's own
+    # binaries, and building node24 under emulation would take hours.
+    runs-on: ${{ matrix.arch == 'aarch64' && 'ubuntu-24.04-arm' || 'ubuntu-latest' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        image:
+          - nginx
+          - nginx-acme
+          - node24
+          - node26
+          - go
+          - python
+          - python-sodium
+          - python315
+          - python315-sodium
+          - postgresql
+          - postgresql19
+          - valkey
+          - minio
+          - clickhouse
+          - nats
+          - openbao
+          - openbao27
+          - manticore
+          - mailpit
+          - redpanda
+          - kafka
+          - kafka44
+          - zookeeper
+          - etcd
+          - versitygw
+          - static
+        variant: [prod, dev]
+        arch: [x86_64, aarch64]
+    env:
+      ARCH: ${{ matrix.arch }}
+    steps:
+      - uses: actions/checkout@v5
+
+      # Keyed on the exact pinned versions, with no restore-keys on purpose: a
+      # partial restore would leave an older binary in place and the install step
+      # below would skip re-downloading it, silently running the wrong version.
+      - name: Cache build tools
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/hardened-images-tools
+          key: tools-${{ runner.os }}-${{ runner.arch }}-apko${{ env.APKO_VERSION }}-melange${{ env.MELANGE_VERSION }}-syft${{ env.SYFT_VERSION }}-grype${{ env.GRYPE_VERSION }}-trivy${{ env.TRIVY_VERSION }}-cosign${{ env.COSIGN_VERSION }}
+
+      - name: Install build tools
+        run: |
+          # Ubuntu 24.04 runners block unprivileged user namespaces (AppArmor),
+          # which melange's bubblewrap sandbox needs. Re-enable it.
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+
+          # Retried and then verified. This step once reported success while
+          # bubblewrap was simply not installed, and the run failed two steps later
+          # with an opaque "bwrap not found" from check-tools. apt can end up in
+          # that state after a transient mirror failure, and -qq hides the warning
+          # that would have said so. Verifying here fails at the cause instead.
+          for attempt in 1 2 3; do
+            sudo apt-get update -qq && sudo apt-get install -y -qq bubblewrap jq && break
+            echo "::warning::apt attempt ${attempt} failed; retrying"
+            sleep $((attempt * 5))
+          done
+
+          # Tools live in a cached directory on PATH rather than /usr/local/bin,
+          # so a warm cache needs no network at all. This matrix runs 104 jobs and
+          # each used to fetch five tools independently — hundreds of unpinned downloads
+          # per run, any one of which could fail the job it belonged to. That is
+          # exactly how a `trivy not found` error failed a build whose code was
+          # fine. Downloads now retry, and on a warm cache there are none.
+          TOOLBIN="$HOME/.cache/hardened-images-tools"
+          mkdir -p "$TOOLBIN"
+          echo "$TOOLBIN" >> "$GITHUB_PATH"
+
+          get() { curl -sSfL --retry 5 --retry-all-errors --retry-delay 3 "$@"; }
+
+          case "$ARCH" in
+            x86_64)  goarch=amd64 ;;
+            aarch64) goarch=arm64 ;;
+          esac
+
+          for tool in apko melange; do
+            case $tool in
+              apko)    ver="$APKO_VERSION" ;;
+              melange) ver="$MELANGE_VERSION" ;;
+            esac
+            if [ ! -x "$TOOLBIN/$tool" ]; then
+              get "https://github.com/chainguard-dev/${tool}/releases/download/v${ver}/${tool}_${ver}_linux_${goarch}.tar.gz" \
+                | tar xz -C "$TOOLBIN" --strip-components=1 "${tool}_${ver}_linux_${goarch}/${tool}"
+            fi
+          done
+
+          if [ ! -x "$TOOLBIN/syft" ]; then
+            get https://raw.githubusercontent.com/anchore/syft/main/install.sh | sh -s -- -b "$TOOLBIN" "v${SYFT_VERSION}"
+          fi
+          if [ ! -x "$TOOLBIN/grype" ]; then
+            get https://raw.githubusercontent.com/anchore/grype/main/install.sh | sh -s -- -b "$TOOLBIN" "v${GRYPE_VERSION}"
+          fi
+          if [ ! -x "$TOOLBIN/trivy" ]; then
+            get https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sh -s -- -b "$TOOLBIN" "v${TRIVY_VERSION}"
+          fi
+          # cosign was installed by sigstore/cosign-installer, whose download flaked
+          # three times in one day. Fetching it like every other tool puts it behind
+          # the same retry and the same cache, so a warm cache needs no network at all.
+          if [ ! -x "$TOOLBIN/cosign" ]; then
+            get -o "$TOOLBIN/cosign" \
+              "https://github.com/sigstore/cosign/releases/download/v${COSIGN_VERSION}/cosign-linux-${goarch}"
+            chmod +x "$TOOLBIN/cosign"
+          fi
+
+          # Fail loudly here rather than mid-scan if a pin and a binary disagree, or
+          # if an install quietly did nothing. Anchored with -F so the dots in a
+          # version are not regex wildcards.
+          command -v bwrap >/dev/null || { echo "::error::bubblewrap missing after apt install"; exit 1; }
+          command -v jq    >/dev/null || { echo "::error::jq missing after apt install"; exit 1; }
+          "$TOOLBIN/apko"   version 2>&1 | grep -qF "${APKO_VERSION}"
+          "$TOOLBIN/melange" version 2>&1 | grep -qF "${MELANGE_VERSION}"
+          "$TOOLBIN/grype"  version | grep -qF "${GRYPE_VERSION}"
+          "$TOOLBIN/trivy" --version | grep -qF "${TRIVY_VERSION}"
+          "$TOOLBIN/syft"   version | grep -qF "${SYFT_VERSION}"
+          "$TOOLBIN/cosign" version 2>&1 | grep -qF "${COSIGN_VERSION}"
+
+      - run: make check-tools
+
+      - name: Build
+        run: make build IMAGE=${{ matrix.image }} VARIANT=${{ matrix.variant }}
+
+      - name: Smoke test
+        run: make test IMAGE=${{ matrix.image }} VARIANT=${{ matrix.variant }}
+
+      # Prod is gated; the dev variant ships a shell + toolchain (inherently more
+      # CVEs), so its scan is advisory — findings recorded, build not blocked.
+      - name: Scan
+        continue-on-error: ${{ matrix.variant == 'dev' }}
+        run: make scan IMAGE=${{ matrix.image }} VARIANT=${{ matrix.variant }}
+
+      - name: SBOM
+        run: make sbom IMAGE=${{ matrix.image }} VARIANT=${{ matrix.variant }}
+
+      # Off PRs, push this architecture under its own tag. The public tags are
+      # created by the publish job, once both architectures got this far.
+      - name: Log in to GHCR
+        if: ${{ env.PUBLISH == 'true' }}
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Push this architecture
+        if: ${{ env.PUBLISH == 'true' }}
+        run: make push IMAGE=${{ matrix.image }} VARIANT=${{ matrix.variant }}
+
+      # Last, so the publish job finds it only if everything above passed.
+      - name: Upload SBOMs and build records
+        uses: actions/upload-artifact@v6
+        with:
+          name: build-${{ matrix.image }}-${{ matrix.variant }}-${{ matrix.arch }}
+          path: |
+            reports/${{ matrix.image }}/sbom-*.json
+            reports/${{ matrix.image }}/provenance*.json
+            reports/${{ matrix.image }}/apko*.lock.json
+            reports/${{ matrix.image }}/digest*.txt
+          if-no-files-found: error
+          # Only the publish job reads these; a published image carries its SBOM as a
+          # signed attestation in GHCR. At the 90-day default they filled the org's
+          # artifact quota.
+          retention-days: 7
+
+  # Join both architectures into the multi-arch tags, then sign and attest. Runs
+  # even when some builds failed, so one broken image does not hold back the other
+  # 25; a leg whose own image is missing an architecture fails at the download.
+  publish:
+    needs: build
+    if: ${{ !cancelled() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -94,116 +271,29 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      # Keyed on the exact pinned versions, with no restore-keys on purpose: a
-      # partial restore would leave an older binary in place and the install step
-      # below would skip re-downloading it, silently running the wrong version.
-      - name: Cache build tools
-        uses: actions/cache@v4
+      - name: Fetch the x86_64 build (missing if that build failed)
+        uses: actions/download-artifact@v7
         with:
-          path: ~/.cache/hardened-images-tools
-          key: tools-${{ runner.os }}-apko${{ env.APKO_VERSION }}-melange${{ env.MELANGE_VERSION }}-syft${{ env.SYFT_VERSION }}-grype${{ env.GRYPE_VERSION }}-trivy${{ env.TRIVY_VERSION }}-cosign${{ env.COSIGN_VERSION }}
+          name: build-${{ matrix.image }}-${{ matrix.variant }}-x86_64
+          path: reports/${{ matrix.image }}/amd64
 
-      - name: Install build tools
+      - name: Fetch the aarch64 build (missing if that build failed)
+        uses: actions/download-artifact@v7
+        with:
+          name: build-${{ matrix.image }}-${{ matrix.variant }}-aarch64
+          path: reports/${{ matrix.image }}/arm64
+
+      - name: Install cosign
         run: |
-          # Ubuntu 24.04 runners block unprivileged user namespaces (AppArmor),
-          # which melange's bubblewrap sandbox needs. Re-enable it.
-          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          mkdir -p "$HOME/.local/bin"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          curl -sSfL --retry 5 --retry-all-errors --retry-delay 3 -o "$HOME/.local/bin/cosign" \
+            "https://github.com/sigstore/cosign/releases/download/v${COSIGN_VERSION}/cosign-linux-amd64"
+          chmod +x "$HOME/.local/bin/cosign"
+          "$HOME/.local/bin/cosign" version 2>&1 | grep -qF "${COSIGN_VERSION}"
 
-          # Retried and then verified. This step once reported success while
-          # bubblewrap was simply not installed, and the run failed two steps later
-          # with an opaque "bwrap not found" from check-tools. apt can end up in
-          # that state after a transient mirror failure, and -qq hides the warning
-          # that would have said so. Verifying here fails at the cause instead.
-          for attempt in 1 2 3; do
-            sudo apt-get update -qq && sudo apt-get install -y -qq bubblewrap jq && break
-            echo "::warning::apt attempt ${attempt} failed; retrying"
-            sleep $((attempt * 5))
-          done
-
-          # Tools live in a cached directory on PATH rather than /usr/local/bin,
-          # so a warm cache needs no network at all. This matrix runs 52 jobs and
-          # each used to fetch five tools independently — ~260 unpinned downloads
-          # per run, any one of which could fail the job it belonged to. That is
-          # exactly how a `trivy not found` error failed a build whose code was
-          # fine. Downloads now retry, and on a warm cache there are none.
-          TOOLBIN="$HOME/.cache/hardened-images-tools"
-          mkdir -p "$TOOLBIN"
-          echo "$TOOLBIN" >> "$GITHUB_PATH"
-
-          get() { curl -sSfL --retry 5 --retry-all-errors --retry-delay 3 "$@"; }
-
-          for tool in apko melange; do
-            case $tool in
-              apko)    ver="$APKO_VERSION" ;;
-              melange) ver="$MELANGE_VERSION" ;;
-            esac
-            if [ ! -x "$TOOLBIN/$tool" ]; then
-              get "https://github.com/chainguard-dev/${tool}/releases/download/v${ver}/${tool}_${ver}_linux_amd64.tar.gz" \
-                | tar xz -C "$TOOLBIN" --strip-components=1 "${tool}_${ver}_linux_amd64/${tool}"
-            fi
-          done
-
-          if [ ! -x "$TOOLBIN/syft" ]; then
-            get https://raw.githubusercontent.com/anchore/syft/main/install.sh | sh -s -- -b "$TOOLBIN" "v${SYFT_VERSION}"
-          fi
-          if [ ! -x "$TOOLBIN/grype" ]; then
-            get https://raw.githubusercontent.com/anchore/grype/main/install.sh | sh -s -- -b "$TOOLBIN" "v${GRYPE_VERSION}"
-          fi
-          if [ ! -x "$TOOLBIN/trivy" ]; then
-            get https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sh -s -- -b "$TOOLBIN" "v${TRIVY_VERSION}"
-          fi
-          # cosign was installed by sigstore/cosign-installer, whose download flaked
-          # three times in one day. Fetching it like every other tool puts it behind
-          # the same retry and the same cache, so a warm cache needs no network at all.
-          if [ ! -x "$TOOLBIN/cosign" ]; then
-            get -o "$TOOLBIN/cosign" \
-              "https://github.com/sigstore/cosign/releases/download/v${COSIGN_VERSION}/cosign-linux-amd64"
-            chmod +x "$TOOLBIN/cosign"
-          fi
-
-          # Fail loudly here rather than mid-scan if a pin and a binary disagree, or
-          # if an install quietly did nothing. Anchored with -F so the dots in a
-          # version are not regex wildcards.
-          command -v bwrap >/dev/null || { echo "::error::bubblewrap missing after apt install"; exit 1; }
-          command -v jq    >/dev/null || { echo "::error::jq missing after apt install"; exit 1; }
-          "$TOOLBIN/apko"   version 2>&1 | grep -qF "${APKO_VERSION}"
-          "$TOOLBIN/melange" version 2>&1 | grep -qF "${MELANGE_VERSION}"
-          "$TOOLBIN/grype"  version | grep -qF "${GRYPE_VERSION}"
-          "$TOOLBIN/trivy" --version | grep -qF "${TRIVY_VERSION}"
-          "$TOOLBIN/syft"   version | grep -qF "${SYFT_VERSION}"
-          "$TOOLBIN/cosign" version 2>&1 | grep -qF "${COSIGN_VERSION}"
-
-      - run: make check-tools
-
-      - name: Build
-        run: make build IMAGE=${{ matrix.image }} VARIANT=${{ matrix.variant }}
-
-      - name: Smoke test
-        run: make test IMAGE=${{ matrix.image }} VARIANT=${{ matrix.variant }}
-
-      # Prod is gated; the dev variant ships a shell + toolchain (inherently more
-      # CVEs), so its scan is advisory — findings recorded, build not blocked.
-      - name: Scan
-        continue-on-error: ${{ matrix.variant == 'dev' }}
-        run: make scan IMAGE=${{ matrix.image }} VARIANT=${{ matrix.variant }}
-
-      - name: SBOM
-        run: make sbom IMAGE=${{ matrix.image }} VARIANT=${{ matrix.variant }}
-
-      - name: Upload SBOM artifacts
-        uses: actions/upload-artifact@v6
-        with:
-          name: sbom-${{ matrix.image }}-${{ matrix.variant }}
-          path: reports/${{ matrix.image }}/sbom-*${{ env.SUF }}.json
-          if-no-files-found: error
-          # Nothing downloads these; a published image carries its SBOM as a signed
-          # attestation in GHCR. At the 90-day default they filled the org's artifact quota.
-          retention-days: 7
-
-      # ---- Publish: push + sign + attest, only off PRs ----
       - name: Detect optional integrations
         id: cfg
-        if: ${{ env.PUBLISH == 'true' }}
         env:
           MIRROR_REGISTRY: ${{ secrets.MIRROR_REGISTRY }}
           DTRACK_URL: ${{ secrets.DTRACK_URL }}
@@ -212,7 +302,6 @@ jobs:
           [ -n "$DTRACK_URL" ] && echo "dtrack=true" >> "$GITHUB_OUTPUT" || echo "dtrack=false" >> "$GITHUB_OUTPUT"
 
       - name: Log in to GHCR
-        if: ${{ env.PUBLISH == 'true' }}
         uses: docker/login-action@v4
         with:
           registry: ghcr.io
@@ -220,38 +309,53 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Log in to mirror
-        if: ${{ env.PUBLISH == 'true' && steps.cfg.outputs.mirror == 'true' }}
+        if: ${{ steps.cfg.outputs.mirror == 'true' }}
         uses: docker/login-action@v4
         with:
           registry: ${{ secrets.MIRROR_REGISTRY }}
           username: ${{ secrets.MIRROR_USERNAME }}
           password: ${{ secrets.MIRROR_PASSWORD }}
 
-      - name: Push (GHCR + mirror)
-        if: ${{ env.PUBLISH == 'true' }}
+      - name: Publish the multi-arch tags (GHCR + mirror)
         env:
           MIRROR_REGISTRY: ${{ secrets.MIRROR_REGISTRY }}
           MIRROR_PREFIX: ${{ secrets.MIRROR_PREFIX }}
-        run: make push IMAGE=${{ matrix.image }} VARIANT=${{ matrix.variant }}
+        run: make manifest IMAGE=${{ matrix.image }} VARIANT=${{ matrix.variant }}
 
       - name: Keyless sign + attest SBOM/provenance (cosign)
-        if: ${{ env.PUBLISH == 'true' }}
         run: make sign IMAGE=${{ matrix.image }} VARIANT=${{ matrix.variant }}
 
-      - name: Resolve pushed digest
+      - name: Resolve published digests
         id: img
-        if: ${{ env.PUBLISH == 'true' }}
         run: |
-          ref="$(cat reports/${{ matrix.image }}/digest${SUF}.txt)"
+          dir="reports/${{ matrix.image }}"
+          ref="$(cat "$dir/digest${SUF}.txt")"
           echo "name=${ref%@*}"   >> "$GITHUB_OUTPUT"
           echo "digest=${ref#*@}" >> "$GITHUB_OUTPUT"
+          for a in amd64 arm64; do
+            ref="$(cat "$dir/$a/digest${SUF}.txt")"
+            echo "${a}=${ref#*@}" >> "$GITHUB_OUTPUT"
+          done
 
       - name: SLSA build provenance (L3)
-        if: ${{ env.PUBLISH == 'true' }}
         uses: actions/attest-build-provenance@v3
         with:
           subject-name: ${{ steps.img.outputs.name }}
           subject-digest: ${{ steps.img.outputs.digest }}
+          push-to-registry: true
+
+      - name: SLSA build provenance (L3), amd64
+        uses: actions/attest-build-provenance@v3
+        with:
+          subject-name: ${{ steps.img.outputs.name }}
+          subject-digest: ${{ steps.img.outputs.amd64 }}
+          push-to-registry: true
+
+      - name: SLSA build provenance (L3), arm64
+        uses: actions/attest-build-provenance@v3
+        with:
+          subject-name: ${{ steps.img.outputs.name }}
+          subject-digest: ${{ steps.img.outputs.arm64 }}
           push-to-registry: true
 
       - name: Verify signature + attestations
@@ -261,7 +365,6 @@ jobs:
         # each cosign call internally (timeout on the leaf process, so a hung
         # fetch is actually killed); non-blocking — consumers verify with the
         # tlog (README).
-        if: ${{ env.PUBLISH == 'true' }}
         continue-on-error: true
         env:
           VERIFY_IGNORE_TLOG: "1"
@@ -269,8 +372,10 @@ jobs:
           make verify IMAGE=${{ matrix.image }} VARIANT=${{ matrix.variant }} \
             || echo "::warning::post-publish verify failed or timed out (image is already signed)"
 
+      # The amd64 SBOM: a Dependency-Track project holds one SBOM per version, and
+      # the package set is the same on both architectures.
       - name: Upload SBOM to Dependency-Track
-        if: ${{ env.PUBLISH == 'true' && steps.cfg.outputs.dtrack == 'true' }}
+        if: ${{ steps.cfg.outputs.dtrack == 'true' }}
         env:
           DTRACK_URL: ${{ secrets.DTRACK_URL }}
           DTRACK_API_KEY: ${{ secrets.DTRACK_API_KEY }}
@@ -283,7 +388,7 @@ jobs:
   # whole time and looked like noise. This turns it into an issue that names the
   # images, and updates the same issue rather than opening one per run.
   report-failure:
-    needs: build
+    needs: [build, publish]
     if: ${{ failure() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     permissions:
@@ -316,7 +421,7 @@ jobs:
             "Run: ${RUN_URL}" \
             "Failing jobs:" \
             "${failed}" \
-            "The scan gate runs before the push, so each failing image is **not publishing** — its tags stay frozen at the last good build until this is fixed. Check which step failed: a \`Scan\` failure is a real finding needing a bump or a justified waiver, while a failure in \`Keyless sign\` or later is usually transient and a re-run clears it.")"
+            "Tags move only once both architectures have built, passed their tests and the scan gate, so an image with a failing \`build\` job is **not publishing** on either architecture — its tags stay frozen at the last good build until this is fixed. Its \`publish\` job then fails too, at the download. Check which step failed: a \`Scan\` failure is a real finding needing a bump or a justified waiver, while a failure in \`Keyless sign\` or later is usually transient and a re-run clears it.")"
 
           # No `| head -1`: this runs under pipefail, and head exiting early
           # SIGPIPEs gh, which would fail the step on the success path. jq picks
@@ -341,7 +446,7 @@ jobs:
   # Close the failure issue once a main build is fully green again. The matrix is
   # static, so a green run means every image that was failing has recovered.
   resolve-failure:
-    needs: build
+    needs: [build, publish]
     if: ${{ success() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     permissions:

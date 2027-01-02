@@ -2,7 +2,7 @@
   "version": "v1",
   "config": {
     "name": "images/valkey/apko/valkey.yaml",
-    "checksum": "sha256-BwFVT2I3BX0Dk2DB7U8mNa97/ZelmJ+oOAw/LWJcbnw="
+    "checksum": "sha256-F/K7ixUa3mufw9/NB2bC+mYHu5RK/dvEHtCURqB3xi4="
   },
   "contents": {
     "keyring": [

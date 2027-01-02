@@ -18,7 +18,7 @@ DTRACK_API_KEY="${DTRACK_API_KEY:?DTRACK_API_KEY must be set}"
 VERSION="$(resolve_version "$IMAGE")"
 
 PROJECT_NAME="${IMAGE_PREFIX}/${IMAGE}${SUF}"
-SBOM_FILE="${ROOT_DIR}/reports/${IMAGE}/sbom-cyclonedx${SUF}.json"
+SBOM_FILE="$(arch_report_dir "$IMAGE")/sbom-cyclonedx${SUF}.json"
 
 if [ ! -f "$SBOM_FILE" ]; then
     echo "ERROR: SBOM not found at ${SBOM_FILE}"

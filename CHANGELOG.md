@@ -6,6 +6,12 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html) once tagged.
 
 ## [Unreleased]
 
+### Added
+- `linux/arm64` builds of every image, for Apple Silicon Macs and arm64 servers.
+  Tags are unchanged but now name a multi-arch image, so their digest is that of
+  the index; each architecture's image is signed and attested too. A tag moves only
+  when both architectures pass.
+
 ### Fixed
 - `versitygw` 1.12.0: a `PutObjectRetention` with an empty `<Retention>` and
   `x-amz-bypass-governance-retention` removes a GOVERNANCE retention (posix
