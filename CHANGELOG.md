@@ -18,6 +18,55 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html) once tagged.
   backend), and a retention whose date has passed can be replaced or removed
   (vendored patch). A COMPLIANCE retention in force is still never removed.
 
+### Security
+- `clickhouse` 26.8.67.13 -> 26.8.77.10 (26.8 LTS patch releases). The
+  backports fix access-control bypasses (`additional_result_filter` applied
+  with a `SQL SECURITY DEFINER` view's privileges, `ALTER`/`UPDATE`/`DELETE`/
+  `TTL` reading columns without `SELECT`, other sessions' temporary tables
+  reachable through `Overlay`/`Remote`/`Cluster` databases, `CREATE TABLE ...
+  AS view(...)` analyzed with global rights, a filtered `AZURE` grant matching
+  every account), secrets shown in `system.row_policies`, `system.tables`, the
+  query log and `EXPLAIN`, use-after-frees (`direct` MySQL dictionaries,
+  archive reads from object storage, `RESTORE ... ASYNC`, rewritten
+  `CREATE`/`ALTER` queries), and stack-overflow crashes on deeply nested
+  queries, dictionaries and output data. Read before upgrading:
+  - A filtered `AZURE` source grant is matched against the blob's full URL
+    (account URL, container, path). Rewrite `GRANT READ ON AZURE('data/.*')`
+    as `AZURE('https://myaccount\.blob\.core\.windows\.net/mycontainer/data/.*')`.
+  - A dictionary over a named collection that stores `table`, `query`, `db`,
+    `schema` or `where` needs `SHOW NAMED COLLECTIONS SECRETS` to add SQL
+    (`WHERE`, `QUERY`, `INVALIDATE_QUERY`, `UPDATE_FIELD`, an attribute
+    `EXPRESSION`, or `SETTINGS` for the `clickhouse` source), checked at
+    create, attach and restore; existing dictionaries keep loading. `RESTORE`
+    into a `Replicated` database now checks the same.
+  - ODBC dictionary queries need `AS` for aliases and may not have brackets,
+    braces, non-ASCII whitespace or unreserved keywords such as `LIMIT` after
+    an expression; existing dictionaries that do stop loading unless
+    `dictionaries_external_source_queries_select_only` is disabled.
+  - A local `ClickHouse` dictionary source's `SETTINGS` now obey its user's
+    settings constraints; if that user may not change
+    `additional_table_filters`, the dictionary fails to load.
+  - `DROP COLUMN` and `RENAME COLUMN` fail with `ALTER_OF_COLUMN_IS_FORBIDDEN`
+    on a column a row policy reads. Change or drop the policy first.
+  - In a `Replicated` database an `ALTER` runs as the user on the replica that
+    receives it, `MOVE PARTITION ... TO TABLE` or a combined
+    `REPLACE PARTITION ... FROM` naming another database's table is refused,
+    and partition values of `ALTER`, `DELETE` and `UPDATE` must be literals
+    (also `ON CLUSTER` with `distributed_ddl_use_initial_user_and_roles`
+    disabled).
+  - `SHOW ROW POLICIES` and `system.row_policies` list only policies on
+    objects the user has `SHOW ROW POLICIES` on. Keeper's `exists` checks the
+    `Read` ACL. gRPC calls run on the connection threads (at most
+    `max_connections`) and are cancelled if no `QueryInfo` arrives within
+    `handshake_timeout_milliseconds`.
+  - A SQL UDF stored under a built-in's name in another letter case (e.g.
+    `UPPER`) is no longer used, and a table created `AS viewExplain(...)` can
+    no longer be read; drop both.
+  - A user given `GRANT ALL ON *.*` then `REVOKE SOURCES ON *.*` got `SOURCES`
+    back at every restart. Repeat the `REVOKE` after upgrading.
+  - Rolling back to 26.8.67.13: a `Backup` database created after the upgrade
+    stores `backup_metadata_sha256` and will not load there.
+
 ## [0.14.0] - 2026-12-17
 
 Minor release: `node24` is now built from source (Node 24.24.0) because Wolfi
