@@ -19,6 +19,19 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html) once tagged.
   (vendored patch). A COMPLIANCE retention in force is still never removed.
 
 ### Security
+- `openbao27` 2.7.3 -> 2.7.4: GHSA-6746-jjxj-w8mv (`allowed_parameters`,
+  `denied_parameters` and policy paths bypassed through non-canonical forms),
+  GHSA-xjrm-7q3h-qvj3 (a namespace key rotation could overwrite the root
+  namespace's Shamir key), GHSA-w9fh-5cq3-gq56, GHSA-vpjc-grhc-rqh6,
+  GHSA-g232-fw5f-824v and GHSA-cqgp-rm3g-rc9g. Requests are now canonicalized, so
+  check policies that rely on trailing slashes.
+- `mailpit` 1.35.1 -> 1.35.2: GHSA-g83v-5h2j-79m9 (unbounded media type length)
+  and GHSA-hcqq-3p5j-gmg4 (unbounded work in HTML checks).
+- `clickhouse` 26.8.77.10 -> 26.8.84.2 (26.8 LTS patch releases). The backports
+  include access-control fixes (`RESTORE` from a location named in a backup's
+  metadata, `MODIFY SAMPLE BY` without `SELECT` on the key's columns, row policy
+  lookup by the resolved table name) and fixes for memory corruption in merges and
+  for several crashes.
 - `clickhouse` 26.8.67.13 -> 26.8.77.10 (26.8 LTS patch releases). The
   backports fix access-control bypasses (`additional_result_filter` applied
   with a `SQL SECURITY DEFINER` view's privileges, `ALTER`/`UPDATE`/`DELETE`/

@@ -12,7 +12,7 @@
 # into either image.
 package:
   name: openbao27-hardened
-  version: 2.7.3
+  version: 2.7.4
   epoch: 0
   description: "OpenBao secrets manager (built from source) + hardened config"
   copyright:
@@ -35,30 +35,17 @@ pipeline:
     with:
       repository: https://github.com/openbao/openbao
       tag: v${{package.version}}
-      expected-commit: 0439ef5812538733afb277b4445a54706edc1db7
+      expected-commit: d4c90227aed1b223f313500d5aaccef7c39fdc3f
   - name: Bump vulnerable Go dependencies
     runs: |
-      # Carried over from the 2.6 image as floors. 2.7.1 already ships grpc
-      # v1.83.2 (fixes GHSA-hrxh-6v49-42gf, GHSA-vp52-pcj8-j9qc, GHSA-2v4p-qf9q-27wj)
-      # and go-archive/otel/go-ntlmssp at the pinned versions, so today these move
-      # only grpc. 2.7 moved cel-go to cel.dev/cel-go (v0.32.0 in 2.7.1), so the
-      # github.com/google/cel-go pin no longer applies and is dropped.
+      # Floor pin, not a ceiling: raise it when the scan reports the pinned version,
+      # add one when the scan names another module, and drop it once upstream ships
+      # that version or newer. A pin below upstream is a downgrade, and for x/net it
+      # breaks the build (openbao-template falls back to v1.0.0, which does not
+      # resolve). 2.7.4 ships the other modules that used to be pinned here at or
+      # above their pins; grpc (v1.83.2) is the only one still behind.
       # openbao is a single module, so a bump here does not desynchronise siblings.
-      # x/net v0.58.0 carries GO-2026-6612 (Critical, HTTP/2 flow control), fixed in
-      # 0.60.0. 2.7.3 ships x/net v0.62.0; a lower pin is a downgrade and breaks the
-      # build (openbao-template falls back to v1.0.0, which does not resolve).
-      #
-      # These pins go stale silently — a version that was clean when written stops
-      # being clean without anything here changing. They are floor pins, not
-      # ceilings: raise them whenever the scan reports the pinned version.
-      # go-jose/v4 v4.1.4 carries GHSA-mgcc-cww5-fp2q (High), fixed in 4.1.6.
-      GOFLAGS=-mod=mod go get \
-        google.golang.org/grpc@v1.84.0 \
-        github.com/moby/go-archive@v0.3.0 \
-        go.opentelemetry.io/otel/sdk@v1.45.0 \
-        github.com/Azure/go-ntlmssp@v0.1.1 \
-        github.com/go-jose/go-jose/v4@v4.1.6 \
-        golang.org/x/net@v0.62.0
+      GOFLAGS=-mod=mod go get google.golang.org/grpc@v1.84.0
       go mod tidy
   - name: Compile the bao binary
     runs: |
