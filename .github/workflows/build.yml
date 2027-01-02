@@ -66,6 +66,7 @@ jobs:
         image:
           - nginx
           - nginx-acme
+          - caddy
           - node24
           - node26
           - go
@@ -124,7 +125,7 @@ jobs:
           done
 
           # Tools live in a cached directory on PATH rather than /usr/local/bin,
-          # so a warm cache needs no network at all. This matrix runs 104 jobs and
+          # so a warm cache needs no network at all. This matrix runs 108 jobs and
           # each used to fetch five tools independently — hundreds of unpinned downloads
           # per run, any one of which could fail the job it belonged to. That is
           # exactly how a `trivy not found` error failed a build whose code was
@@ -230,7 +231,7 @@ jobs:
 
   # Join both architectures into the multi-arch tags, then sign and attest. Runs
   # even when some builds failed, so one broken image does not hold back the other
-  # 25; a leg whose own image is missing an architecture fails at the download.
+  # 26; a leg whose own image is missing an architecture fails at the download.
   publish:
     needs: build
     if: ${{ !cancelled() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
@@ -241,6 +242,7 @@ jobs:
         image:
           - nginx
           - nginx-acme
+          - caddy
           - node24
           - node26
           - go

@@ -87,7 +87,7 @@ dev_packages_for() {
         python-sodium) echo "$base build-base git pkgconf glibc-dev py3.14-pip" ;;
         python315-sodium) echo "$base build-base git pkgconf glibc-dev py3.15-pip" ;;
         node24|node26|python|python315|go) echo "$base build-base git pkgconf glibc-dev" ;;
-        nginx|nginx-acme|mailpit) echo "$base curl openssl" ;;
+        nginx|nginx-acme|mailpit|caddy) echo "$base curl openssl" ;;
         *)             echo "$base curl jq" ;;
     esac
 }
@@ -96,7 +96,7 @@ dev_packages_for() {
 dev_tools_for() {
     case "$1" in
         node24|node26|python|python-sodium|python315|python315-sodium|go) echo "gcc git" ;;
-        nginx|mailpit) echo "curl openssl" ;;
+        nginx|mailpit|caddy) echo "curl openssl" ;;
         *)             echo "curl jq" ;;
     esac
 }
