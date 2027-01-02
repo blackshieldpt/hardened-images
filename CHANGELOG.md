@@ -7,6 +7,8 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html) once tagged.
 ## [Unreleased]
 
 ### Added
+- `caddy` 2.11.9, built from source with the standard modules, shell-less and
+  non-root, with Go dependency fixes ahead of upstream.
 - `linux/arm64` builds of every image, for Apple Silicon Macs and arm64 servers.
   Tags are unchanged but now name a multi-arch image, so their digest is that of
   the index; each architecture's image is signed and attested too. A tag moves only

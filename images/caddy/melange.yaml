@@ -1,0 +1,79 @@
+# Builds Caddy from source instead of installing Wolfi's caddy, which has sat at
+# 2.10.2 since December 2025 while upstream moved on.
+#
+# Pure Go, CGO disabled, so the result is static and its module graph stays visible
+# to grype/trivy. Standard modules only: a plugin (DNS provider, cache, ...) needs
+# its own build. Caddyfile and index.html are read from images/caddy via --source-dir.
+package:
+  name: caddy-hardened
+  version: 2.11.9
+  epoch: 0
+  description: "Caddy web server (built from source)"
+  copyright:
+    - license: Apache-2.0
+
+environment:
+  contents:
+    repositories:
+      - https://packages.wolfi.dev/os
+    keyring:
+      - https://packages.wolfi.dev/os/wolfi-signing.rsa.pub
+    packages:
+      - busybox
+      - ca-certificates-bundle
+      - go
+      - git
+
+pipeline:
+  - uses: git-checkout
+    with:
+      repository: https://github.com/caddyserver/caddy
+      tag: v${{package.version}}
+      expected-commit: 0d98caea58f794f88e709b1bef2880996a471bca
+      destination: src
+  - name: Bump vulnerable Go dependencies
+    working-directory: src
+    runs: |
+      # Floor pins. Raise one when the scan names its version, and drop it once
+      # upstream ships that version or newer: `go get mod@vX` sets vX exactly, so a
+      # pin left below upstream downgrades the module ("go: downgraded" in the log).
+      # Against v2.11.9: x/net < 0.64.0 is in GO-2026-6860/6866/7051, compress
+      # < 1.20.2 in GHSA-fpmh-frq8-7rj8, and the otel modules < 1.48.0 (logs
+      # < 0.24.0) in GO-2026-6975, GHSA-q7gw-24fr-5p69, GHSA-49pp-h3pg-v763,
+      # GHSA-fjhj-hvgg-j937 and GHSA-g3pw-h497-xqr9.
+      # go-jose/v3 v3.0.5 also has findings, with no fixed v3 release.
+      otel=go.opentelemetry.io/otel
+      go get golang.org/x/net@v0.64.0 github.com/klauspost/compress@v1.20.5 \
+        $otel@v1.48.0 $otel/trace@v1.48.0 $otel/sdk@v1.48.0 \
+        $otel/exporters/otlp/otlptrace@v1.48.0 \
+        $otel/exporters/otlp/otlptrace/otlptracegrpc@v1.48.0 \
+        $otel/exporters/otlp/otlptrace/otlptracehttp@v1.48.0 \
+        $otel/exporters/otlp/otlpmetric/otlpmetricgrpc@v1.48.0 \
+        $otel/exporters/otlp/otlpmetric/otlpmetrichttp@v1.48.0 \
+        $otel/exporters/otlp/otlplog/otlploggrpc@v0.24.0 \
+        $otel/exporters/otlp/otlplog/otlploghttp@v0.24.0
+      go mod tidy
+  - name: Build caddy
+    working-directory: src
+    runs: |
+      # The tags are upstream's release tags: they leave out the SQL and Badger
+      # storage drivers of the embedded CA, which Caddy does not use.
+      CGO_ENABLED=0 go build -trimpath -tags nobadger,nomysql,nopgx \
+        -ldflags "-s -w -X github.com/caddyserver/caddy/v2.CustomVersion=v${{package.version}}" \
+        -o "${{targets.destdir}}/usr/bin/caddy" ./cmd/caddy
+  - runs: |
+      install -Dm0644 Caddyfile "${{targets.destdir}}/etc/caddy/Caddyfile"
+      install -Dm0644 index.html "${{targets.destdir}}/usr/share/caddy/index.html"
+  - name: Verify the version and the default config
+    runs: |
+      # Guards against a bump that changes package.version without moving the tag.
+      "${{targets.destdir}}/usr/bin/caddy" version | grep -q "^v${{package.version}} "
+      "${{targets.destdir}}/usr/bin/caddy" validate --config Caddyfile
+
+update:
+  enabled: true
+  github:
+    identifier: caddyserver/caddy
+    use-tag: true
+    tag-filter: "v2."
+    strip-prefix: "v"
