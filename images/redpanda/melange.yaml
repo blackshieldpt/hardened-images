@@ -16,9 +16,12 @@ package:
 vars:
   # Redpanda shut dl.redpanda.com down on 2026-09-28 and moved its apt repo to
   # linux.pkg.redpanda.com. The pool filename there embeds an opaque id that only
-  # the index knows: dists/redpanda-apt/main/binary-amd64/Packages, Filename field.
-  deb: redpanda_26.2.2-1_amd64_6fee28dde2e61eb42c10b416e14f5aa8.deb
-  deb_sha256: e6e93bc152e4b99faf4a7dfbb87b39197483832642cb5354f905b680b4363b87
+  # the index knows: dists/redpanda-apt/main/binary-{amd64,arm64}/Packages, Filename
+  # field. It differs per architecture.
+  deb_x86_64: redpanda_26.2.2-1_amd64_6fee28dde2e61eb42c10b416e14f5aa8.deb
+  deb_sha256_x86_64: e6e93bc152e4b99faf4a7dfbb87b39197483832642cb5354f905b680b4363b87
+  deb_aarch64: redpanda_26.2.2-1_arm64_c047129eeeb1a44d8857e5bd1032b5fc.deb
+  deb_sha256_aarch64: 010a51d62a8dbbf705471e66c2c6de8bfcefa5d96d473eba4f219e235de597ac
 
 environment:
   contents:
@@ -36,10 +39,14 @@ environment:
 
 pipeline:
   - runs: |
+      case "${{build.arch}}" in
+        x86_64)  deb="${{vars.deb_x86_64}}";  sha256="${{vars.deb_sha256_x86_64}}" ;;
+        aarch64) deb="${{vars.deb_aarch64}}"; sha256="${{vars.deb_sha256_aarch64}}" ;;
+      esac
       curl -fsSL --retry 5 --retry-all-errors \
-        "https://linux.pkg.redpanda.com/apt/pool/redpanda-apt/${{vars.deb}}" \
+        "https://linux.pkg.redpanda.com/apt/pool/redpanda-apt/${deb}" \
         -o redpanda.deb
-      echo "${{vars.deb_sha256}}  redpanda.deb" | sha256sum -c -
+      echo "${sha256}  redpanda.deb" | sha256sum -c -
       ar x redpanda.deb
       tar xf data.tar.*
       mkdir -p "${{targets.destdir}}/opt"

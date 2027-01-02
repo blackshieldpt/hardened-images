@@ -2,7 +2,7 @@
   "version": "v1",
   "config": {
     "name": "images/minio/apko/minio.yaml",
-    "checksum": "sha256-3w6yp0bPaImwCpwBsLguanqqGSBL1J70HIOpvWw5B/s="
+    "checksum": "sha256-Fd93+yhYZAGK1u3oJnpq9ine+Rewa4WcVg/u1wJBhso="
   },
   "contents": {
     "keyring": [

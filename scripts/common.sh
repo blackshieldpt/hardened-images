@@ -1,6 +1,35 @@
 # Shared helpers for the per-image lifecycle scripts.
 # Requires ROOT_DIR to be set and config.env already sourced by the caller.
 
+# Target architecture, in apk terms (x86_64 or aarch64). One build handles one
+# architecture; manifest.sh joins them into the published multi-arch tag.
+ARCH="${ARCH:-x86_64}"
+ARCHES="x86_64 aarch64"
+
+# The same architecture in docker terms: names the per-arch tags and report dirs.
+docker_arch() {
+    case "$1" in
+        x86_64)  printf amd64 ;;
+        aarch64) printf arm64 ;;
+        *) echo "ERROR: unsupported ARCH '$1' (x86_64 or aarch64)" >&2; return 1 ;;
+    esac
+}
+
+# Committed lockfile for an image, relative to ROOT_DIR. x86_64 keeps the plain name.
+lock_path() {  # <image> <variant-suffix> <arch>
+    local a=""
+    [ "$3" = x86_64 ] || a=".$3"
+    printf 'images/%s/apko/%s%s%s.lock.json' "$1" "$1" "$2" "$a"
+}
+
+# Where the reports for $ARCH are: reports/<image>/<docker arch>/ where CI has
+# gathered both builds to publish them, otherwise reports/<image>/.
+arch_report_dir() {  # <image>
+    local d="${ROOT_DIR}/reports/$1"
+    if [ -d "$d/$(docker_arch "$ARCH")" ]; then d="$d/$(docker_arch "$ARCH")"; fi
+    printf '%s' "$d"
+}
+
 _melange_scalar() {  # <melange.yaml> <2-space-indented key> -> scalar value
     grep -m1 "^  $2:" "$1" 2>/dev/null | sed -E "s/^  $2:[[:space:]]*//; s/^[\"']//; s/[\"']\$//" || true
 }
@@ -28,8 +57,8 @@ resolve_version() {
         local pkg="${v#pkg:}" lock=""
         # The variant's own lock (callers set SUF): a dev variant without a
         # committed lock resolves fresh and may carry a newer package than prod.
-        for lock in "${ROOT_DIR}/images/${image}/apko/${image}${SUF:-}.lock.json" \
-                    "${ROOT_DIR}/reports/${image}/apko${SUF:-}.lock.json"; do
+        for lock in "${ROOT_DIR}/$(lock_path "$image" "${SUF:-}" "$ARCH")" \
+                    "$(arch_report_dir "$image")/apko${SUF:-}.lock.json"; do
             [ -f "$lock" ] && break
         done
         [ -f "$lock" ] || { echo "ERROR: ${image} takes its version from ${pkg}, but there is no lockfile yet (build it first)" >&2; return 1; }
@@ -102,10 +131,13 @@ write_provenance() {
     melangev="$(melange version 2>/dev/null | awk 'NR==1{print $NF}')"
     builder="${BUILDER_ID:-https://${REGISTRY}/${IMAGE_PREFIX}/builder}"
 
-    # Upstream source digests declared in melange.yaml (the source we repackage).
+    # Upstream source digests declared in melange.yaml (the source we repackage),
+    # minus those pinned for an architecture this build did not use.
+    local a other=""
+    for a in $ARCHES; do [ "$a" = "$arch" ] || other="${other:+$other|}_${a}:"; done
     local mats="[]"
     if [ -f "$melange_cfg" ]; then
-        mats="$(grep -oE '[0-9a-f]{64}' "$melange_cfg" | sort -u | jq -R '{digest:{sha256:.}}' | jq -s '.')"
+        mats="$(grep -vE "$other" "$melange_cfg" | grep -oE '[0-9a-f]{64}' | sort -u | jq -R '{digest:{sha256:.}}' | jq -s '.')"
     fi
 
     # Exact resolved package set from the apko lockfile: each .apk pinned by its

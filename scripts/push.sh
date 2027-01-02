@@ -15,40 +15,21 @@ SUF="$(variant_suffix "$VARIANT")"
 VERSION="$(resolve_version "$IMAGE")"
 
 FULL_TAG="${REGISTRY}/${IMAGE_PREFIX}/${IMAGE}:${VERSION}${SUF}"
-LATEST_TAG="${REGISTRY}/${IMAGE_PREFIX}/${IMAGE}:latest${SUF}"
 SHORT_SHA="$(git -C "$ROOT_DIR" rev-parse --short=12 HEAD 2>/dev/null || echo unknown)"
-SHA_TAG="${REGISTRY}/${IMAGE_PREFIX}/${IMAGE}:${VERSION}${SUF}-${SHORT_SHA}"
 
-echo "==> Pushing ${FULL_TAG}"
-docker push "${FULL_TAG}"
-docker push "${LATEST_TAG}"
-docker push "${SHA_TAG}"
-echo "==> Pushed: ${FULL_TAG} (+ :latest${SUF}, ${VERSION}${SUF}-${SHORT_SHA})"
+# Only a per-architecture tag goes out here. The tags people pull are created by
+# manifest.sh, once every architecture has been built, tested and scanned.
+ARCH_TAG="${REGISTRY}/${IMAGE_PREFIX}/${IMAGE}:${VERSION}${SUF}-${SHORT_SHA}-$(docker_arch "$ARCH")"
 
-# Mirror to a secondary registry when configured. Skipped silently if
-# MIRROR_REGISTRY is unset or login is unavailable.
-if [ -n "${MIRROR_REGISTRY:-}" ]; then
-    MP="${MIRROR_REGISTRY}/${MIRROR_PREFIX:-$IMAGE_PREFIX}/${IMAGE}"
-    MIRROR_TAG="${MP}:${VERSION}${SUF}"
-    MIRROR_LATEST="${MP}:latest${SUF}"
-    MIRROR_SHA="${MP}:${VERSION}${SUF}-${SHORT_SHA}"
-    echo "==> Mirroring to ${MIRROR_TAG}"
-    docker tag "${FULL_TAG}" "${MIRROR_TAG}"
-    docker tag "${LATEST_TAG}" "${MIRROR_LATEST}"
-    docker tag "${SHA_TAG}" "${MIRROR_SHA}"
-    if docker push "${MIRROR_TAG}" && docker push "${MIRROR_LATEST}" && docker push "${MIRROR_SHA}"; then
-        echo "==> Mirrored: ${MIRROR_TAG}"
-    else
-        echo "WARNING: mirror push failed (not logged in to ${MIRROR_REGISTRY}?) — continuing"
-    fi
-fi
+echo "==> Pushing ${ARCH_TAG}"
+docker tag "${FULL_TAG}" "${ARCH_TAG}"
+docker push "${ARCH_TAG}"
 
-# Record the immutable digest. Tags here are mutable (re-pushed each build), so
-# consumers should pin by digest; verify.sh and downstream pulls read this.
-DIGEST="$(docker inspect --format='{{index .RepoDigests 0}}' "${FULL_TAG}" 2>/dev/null || true)"
-if [ -n "$DIGEST" ]; then
-    REPORT_DIR="${ROOT_DIR}/reports/${IMAGE}"
-    mkdir -p "$REPORT_DIR"
-    printf '%s\n' "$DIGEST" > "${REPORT_DIR}/digest${SUF}.txt"
-    echo "==> Digest: ${DIGEST}"
-fi
+# Record the digest: manifest.sh and sign.sh work from it, not from the tag.
+DIGEST="$(docker inspect --format='{{range .RepoDigests}}{{println .}}{{end}}' "${ARCH_TAG}" \
+    | grep -m1 "^${REGISTRY}/${IMAGE_PREFIX}/${IMAGE}@" || true)"
+[ -n "$DIGEST" ] || { echo "ERROR: no repo digest for ${ARCH_TAG} after the push" >&2; exit 1; }
+REPORT_DIR="${ROOT_DIR}/reports/${IMAGE}"
+mkdir -p "$REPORT_DIR"
+printf '%s\n' "$DIGEST" > "${REPORT_DIR}/digest${SUF}.txt"
+echo "==> Digest: ${DIGEST}"

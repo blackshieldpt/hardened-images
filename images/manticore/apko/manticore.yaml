@@ -70,3 +70,4 @@ annotations:
 
 archs:
   - x86_64
+  - aarch64

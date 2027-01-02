@@ -59,6 +59,12 @@ Each build pushes three tags:
 | `:latest` | mutable | latest build |
 | `:<version>-<commit>` (e.g. `nginx:1.31-<commit>`) | **immutable** | pin / roll back to one exact build |
 
+Every tag is a multi-arch image for `linux/amd64` and `linux/arm64`; docker picks
+the right one, so Apple Silicon Macs and arm64 servers run it natively. A tag moves
+only when both architectures pass their tests and the scan gate. Tags ending in
+`-amd64` or `-arm64` are the builds it is assembled from: an unsigned one belongs to
+a build that was never published, so don't pull those directly.
+
 Pin production to the immutable tag (or the digest). The floating tags move on
 every rebuild and daily relock patch.
 
@@ -153,8 +159,12 @@ make build  IMAGE=valkey   # apko build from the committed lockfile + provenance
 make test   IMAGE=valkey   # smoke test
 make scan   IMAGE=valkey   # Grype + Trivy gate (honors vex/)
 make sbom   IMAGE=valkey
-make lock   IMAGE=valkey   # re-resolve + update images/valkey/apko/valkey.lock.json
+make lock   IMAGE=valkey   # re-resolve + update both of valkey's lockfiles
 ```
+
+Builds target x86_64; on an arm64 Linux host, add `ARCH=aarch64`. melange and the
+smoke tests run the target's own binaries, so build each architecture on its own
+hardware, as CI does.
 
 `make scan` reads the image from the local docker daemon — the one `make build`
 just loaded. To scan what is actually **published** instead, set
@@ -165,10 +175,11 @@ the registry and the gate would judge an image nobody is running:
 SCAN_SOURCE=registry make scan IMAGE=valkey
 ```
 
-apk-native images build from the **committed** `images/<name>/apko/<name>.lock.json`;
+apk-native images build from the **committed** `images/<name>/apko/<name>.lock.json`
+(x86_64) or `<name>.aarch64.lock.json`;
 melange images resolve fresh each build. To update an apk-native image's
 dependencies (e.g. pick up Wolfi CVE patches), run `make lock IMAGE=<name>` and
-commit the changed lockfile — the bump is then visible in review and provenance.
+commit the changed lockfiles — the bump is then visible in review and provenance.
 
 Pushing, signing, and attestation happen only in CI
 (`.github/workflows/build.yml`), which holds the OIDC identity — there are no
@@ -268,9 +279,11 @@ Until `RELOCK_DEPLOY_KEY` is set, the relock job no-ops.
    kafka, kafka44, mailpit, manticore, node24, openbao, openbao27, redpanda,
    versitygw, zookeeper).
 3. For an apk-native image, run `make lock IMAGE=<name>` and commit
-   `images/<name>/apko/<name>.lock.json` (melange images skip this — they resolve
-   fresh at build).
-4. Add `<name>` to the `IMAGES` list in the `Makefile` and the workflow matrix.
+   `images/<name>/apko/<name>.lock.json` and `<name>.aarch64.lock.json` (melange
+   images skip this — they resolve fresh at build). A melange image that downloads
+   an upstream binary needs the URL and hash for both architectures.
+4. Add `<name>` to the `IMAGES` list in the `Makefile` and both matrices in
+   `.github/workflows/build.yml`.
 
 ## Configuration
 
