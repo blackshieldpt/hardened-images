@@ -9,7 +9,7 @@ Pure-Go, static (CGO disabled).
 | Property   | Value |
 |------------|-------|
 | Build      | melange (from source) |
-| Version    | 1.35.1 |
+| Version    | 1.35.2 |
 | User       | mailpit (UID 65532) |
 | Shell      | none (distroless) |
 | Image size | ~27 MB |
@@ -24,7 +24,7 @@ Pure-Go, static (CGO disabled).
 ## Usage
 
 ```bash
-docker run -d -p 1025:1025 -p 8025:8025 hub.blackshield.pt/test_images/mailpit:1.35.1
+docker run -d -p 1025:1025 -p 8025:8025 hub.blackshield.pt/test_images/mailpit:1.35.2
 ```
 
 ## Dev variant
